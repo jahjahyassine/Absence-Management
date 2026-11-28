@@ -6,93 +6,111 @@
 <head>
     <meta charset="UTF-8"/>
     <title>Détail de l'étudiant — Gestion des Absences</title>
-    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}"/>
 </head>
 <body>
 <section layout:fragment="content">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="page-title mb-0"
-            th:text="${item.utilisateur.nom + ' ' + item.utilisateur.prenom}">Détail de l'étudiant</h1>
-        <a class="btn btn-outline-secondary" th:href="@{/admin/etudiants}">Retour à la liste</a>
-    </div>
-    <div th:if="${message}" class="alert alert-success" role="alert" th:text="${message}"></div>
-    <div th:if="${erreur}" class="alert alert-danger" role="alert" th:text="${erreur}"></div>
-
-    <div class="card mb-4">
-        <div class="card-header">Informations de l'étudiant</div>
-        <div class="card-body">
-            <dl class="row mb-0">
-                <dt class="col-sm-3">Numéro d'inscription</dt>
-                <dd class="col-sm-9" th:text="${item.numeroInscription}"></dd>
-                <dt class="col-sm-3">E-mail</dt>
-                <dd class="col-sm-9" th:text="${item.utilisateur.email}"></dd>
-                <dt class="col-sm-3">Classe</dt>
-                <dd class="col-sm-9" th:text="${item.classe.nom}"></dd>
-                <dt class="col-sm-3">Date d'inscription</dt>
-                <dd class="col-sm-9" th:text="${item.dateInscription}"></dd>
-                <dt class="col-sm-3">Compte</dt>
-                <dd class="col-sm-9">
-                    <span class="badge bg-success" th:if="${item.utilisateur.actif}">Actif</span>
-                    <span class="badge bg-secondary" th:if="${!item.utilisateur.actif}">Inactif</span>
-                </dd>
-            </dl>
+    <div class="page-header">
+        <div class="page-header__titles">
+            <h1 class="page-title" th:text="${item.utilisateur.nom + ' ' + item.utilisateur.prenom}">Détail de l'étudiant</h1>
+            <p class="page-subtitle" th:text="${item.numeroInscription + ' · ' + item.classe.nom}">Dossier étudiant</p>
+        </div>
+        <div class="page-header__actions">
+            <a class="btn-app btn-app--secondary" th:href="@{/admin/etudiants/{id}/modifier(id=${item.id})}">
+                <i data-lucide="pencil" aria-hidden="true"></i>
+                <span>Modifier</span>
+            </a>
+            <a class="btn-app btn-app--ghost" th:href="@{/admin/etudiants}">
+                <i data-lucide="arrow-left" aria-hidden="true"></i>
+                <span>Retour à la liste</span>
+            </a>
         </div>
     </div>
 
-    <div class="row g-3 mb-4">
-        <div class="col-6 col-lg-3">
-            <div class="card h-100">
-                <div class="card-body">
-                    <div class="text-muted small">Total des absences</div>
-                    <div class="h4 mb-0" th:text="${stats.total}"></div>
-                </div>
+    <div th:replace="~{fragments/alerts :: alerts}"></div>
+
+    <div class="stat-grid">
+        <div class="stat-card">
+            <div class="stat-card__top">
+                <span class="stat-card__label">Total des absences</span>
+                <span class="stat-card__icon stat-card__icon--indigo"><i data-lucide="calendar-x-2" aria-hidden="true"></i></span>
             </div>
+            <div class="stat-card__value" th:text="${stats.total}">0</div>
         </div>
-        <div class="col-6 col-lg-3">
-            <div class="card h-100">
-                <div class="card-body">
-                    <div class="text-muted small">Heures d'absence</div>
-                    <div class="h4 mb-0" th:text="${stats.heures}"></div>
-                </div>
+        <div class="stat-card">
+            <div class="stat-card__top">
+                <span class="stat-card__label">Heures d'absence</span>
+                <span class="stat-card__icon stat-card__icon--info"><i data-lucide="clock" aria-hidden="true"></i></span>
             </div>
+            <div class="stat-card__value" th:text="${stats.heures + ' h'}">0 h</div>
         </div>
-        <div class="col-6 col-lg-3">
-            <div class="card h-100">
-                <div class="card-body">
-                    <div class="text-muted small">Justifiées</div>
-                    <div class="h4 mb-0 text-success" th:text="${stats.justifiees}"></div>
-                </div>
+        <div class="stat-card">
+            <div class="stat-card__top">
+                <span class="stat-card__label">Justifiées</span>
+                <span class="stat-card__icon stat-card__icon--success"><i data-lucide="check-circle-2" aria-hidden="true"></i></span>
             </div>
+            <div class="stat-card__value" th:text="${stats.justifiees}">0</div>
         </div>
-        <div class="col-6 col-lg-3">
-            <div class="card h-100">
-                <div class="card-body">
-                    <div class="text-muted small">Non justifiées</div>
-                    <div class="h4 mb-0 text-danger" th:text="${stats.nonJustifiees}"></div>
+        <div class="stat-card">
+            <div class="stat-card__top">
+                <span class="stat-card__label">Non justifiées</span>
+                <span class="stat-card__icon stat-card__icon--danger"><i data-lucide="alert-triangle" aria-hidden="true"></i></span>
+            </div>
+            <div class="stat-card__value" th:text="${stats.nonJustifiees}">0</div>
+        </div>
+    </div>
+
+    <div class="app-card">
+        <div class="app-card__header">
+            <span>Informations de l'étudiant</span>
+            <span class="status-badge status-badge--success" th:if="${item.utilisateur.actif}">Compte actif</span>
+            <span class="status-badge status-badge--neutral" th:if="${!item.utilisateur.actif}">Compte inactif</span>
+        </div>
+        <div class="app-card__body">
+            <div class="detail-grid">
+                <div>
+                    <div class="detail-item__label">Numéro d'inscription</div>
+                    <div class="detail-item__value tabular" th:text="${item.numeroInscription}"></div>
+                </div>
+                <div>
+                    <div class="detail-item__label">Adresse e-mail</div>
+                    <div class="detail-item__value" th:text="${item.utilisateur.email}"></div>
+                </div>
+                <div>
+                    <div class="detail-item__label">Classe</div>
+                    <div class="detail-item__value" th:text="${item.classe.nom}"></div>
+                </div>
+                <div>
+                    <div class="detail-item__label">Date d'inscription</div>
+                    <div class="detail-item__value tabular" th:text="${item.dateInscription}"></div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="card">
-        <div class="card-header">Historique des absences</div>
-        <div class="card-body p-0">
-            <div class="table-responsive">
-                <table class="table table-striped mb-0">
+    <div class="app-card">
+        <div class="app-card__header">Historique des absences</div>
+        <div class="app-card__body app-card__body--flush">
+            <div th:if="${absences.isEmpty()}" class="empty-state">
+                <div class="empty-state__icon"><i data-lucide="check-circle-2" aria-hidden="true"></i></div>
+                <p class="empty-state__title">Aucune absence enregistrée</p>
+                <p class="empty-state__text">Cet étudiant n'a aucune absence dans son dossier.</p>
+            </div>
+            <div th:unless="${absences.isEmpty()}" class="table-responsive">
+                <table class="table-app">
                     <thead>
                     <tr>
                         <th>Date de séance</th>
                         <th>Matière</th>
-                        <th>Durée</th>
+                        <th class="cell-num">Durée</th>
                         <th>Motif</th>
                     </tr>
                     </thead>
                     <tbody>
                     <tr th:each="a : ${absences}">
-                        <td th:text="${a.seance.dateSeance}"></td>
-                        <td th:text="${a.seance.affectation.matiere.nom}"></td>
-                        <td th:text="${a.duree + ' min'}"></td>
-                        <td th:text="${a.motif}"></td>
+                        <td class="tabular" th:text="${a.seance.dateSeance}"></td>
+                        <td class="cell-primary" th:text="${a.seance.affectation.matiere.nom}"></td>
+                        <td class="cell-num tabular" th:text="${a.duree + ' min'}"></td>
+                        <td class="cell-muted" th:text="${a.motif}"></td>
                     </tr>
                     </tbody>
                 </table>

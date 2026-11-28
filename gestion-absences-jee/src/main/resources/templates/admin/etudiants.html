@@ -16,25 +16,19 @@
         </div>
         <div class="page-header__actions">
             <a class="btn-app btn-app--primary" th:href="@{/admin/etudiants/nouveau}">
-                <i class="bi bi-plus-lg" aria-hidden="true"></i> Nouvel étudiant
+                <i data-lucide="plus" aria-hidden="true"></i>
+                <span>Nouvel étudiant</span>
             </a>
         </div>
     </div>
 
-    <div th:if="${message}" class="flash flash--success" role="alert">
-        <i class="bi bi-check-circle flash__icon" aria-hidden="true"></i>
-        <span class="flash__text" th:text="${message}"></span>
-    </div>
-    <div th:if="${erreur}" class="flash flash--error" role="alert">
-        <i class="bi bi-x-circle flash__icon" aria-hidden="true"></i>
-        <span class="flash__text" th:text="${erreur}"></span>
-    </div>
+    <div th:replace="~{fragments/alerts :: alerts}"></div>
 
     <form class="filter-bar" method="get" th:action="@{/admin/etudiants}">
         <div class="filter-field filter-field--search">
             <label for="search" class="form-label">Mot-clé</label>
             <span class="input-icon">
-                <i class="bi bi-search" aria-hidden="true"></i>
+                <i data-lucide="search" aria-hidden="true"></i>
                 <input type="text" class="form-control" id="search" name="search" th:value="${keyword}"
                        placeholder="Nom, prénom ou numéro d'inscription"/>
             </span>
@@ -49,26 +43,29 @@
         </div>
         <div class="filter-actions">
             <button type="submit" class="btn-app btn-app--primary">
-                <i class="bi bi-search" aria-hidden="true"></i> Filtrer
+                <i data-lucide="filter" aria-hidden="true"></i>
+                <span>Filtrer</span>
             </button>
             <a class="btn-app btn-app--ghost" th:href="@{/admin/etudiants}">Réinitialiser</a>
         </div>
     </form>
 
     <div class="app-card">
-        <div class="app-card__header">Liste des étudiants</div>
+        <div class="app-card__header">
+            <span>Liste des étudiants</span>
+        </div>
         <div class="app-card__body app-card__body--flush">
             <div th:if="${items.isEmpty()}" class="empty-state">
-                <i class="bi bi-people empty-state__icon" aria-hidden="true"></i>
+                <div class="empty-state__icon"><i data-lucide="graduation-cap" aria-hidden="true"></i></div>
+                <p class="empty-state__title">Aucun étudiant trouvé</p>
                 <p class="empty-state__text">Aucun étudiant ne correspond aux critères de recherche.</p>
             </div>
             <div th:unless="${items.isEmpty()}" class="table-responsive">
                 <table class="table-app">
                     <thead>
                     <tr>
-                        <th>Numéro d'inscription</th>
-                        <th>Nom</th>
-                        <th>Prénom</th>
+                        <th>N° inscription</th>
+                        <th>Nom complet</th>
                         <th>E-mail</th>
                         <th>Classe</th>
                         <th>Compte</th>
@@ -77,38 +74,39 @@
                     </thead>
                     <tbody>
                     <tr th:each="e : ${items}">
-                        <td th:text="${e.numeroInscription}"></td>
-                        <td th:text="${e.utilisateur.nom}"></td>
-                        <td th:text="${e.utilisateur.prenom}"></td>
-                        <td th:text="${e.utilisateur.email}"></td>
-                        <td th:text="${e.classe.nom}"></td>
+                        <td class="tabular cell-muted" th:text="${e.numeroInscription}"></td>
+                        <td class="cell-primary" th:text="${e.utilisateur.nom + ' ' + e.utilisateur.prenom}"></td>
+                        <td class="cell-muted" th:text="${e.utilisateur.email}"></td>
+                        <td><span class="status-badge status-badge--neutral" th:text="${e.classe.nom}"></span></td>
                         <td>
-                            <span class="status-badge status-badge--actif"
+                            <span class="status-badge status-badge--success"
                                   th:if="${e.utilisateur != null and e.utilisateur.actif}">Actif</span>
-                            <span class="status-badge status-badge--inactif"
+                            <span class="status-badge status-badge--neutral"
                                   th:if="${e.utilisateur == null or !e.utilisateur.actif}">Inactif</span>
                         </td>
                         <td class="cell-actions">
-                            <a class="btn-app btn-app--icon btn-app--sm btn-app--secondary"
-                               th:href="@{/admin/etudiants/{id}(id=${e.id})}"
-                               title="Voir le détail" aria-label="Voir le détail">
-                                <i class="bi bi-eye" aria-hidden="true"></i>
-                            </a>
-                            <a class="btn-app btn-app--icon btn-app--sm btn-app--secondary"
-                               th:href="@{/admin/etudiants/{id}/modifier(id=${e.id})}"
-                               title="Modifier" aria-label="Modifier">
-                                <i class="bi bi-pencil" aria-hidden="true"></i>
-                            </a>
-                            <form method="post" th:action="@{/admin/etudiants/{id}/actif(id=${e.id})}">
-                                <button type="submit" class="btn-app btn-app--sm btn-app--ghost"
-                                        title="Activer ou désactiver le compte">
-                                    <i class="bi bi-person-x" aria-hidden="true"
-                                       th:if="${e.utilisateur != null and e.utilisateur.actif}"></i>
-                                    <i class="bi bi-person-check" aria-hidden="true"
-                                       th:unless="${e.utilisateur != null and e.utilisateur.actif}"></i>
-                                    <span th:text="${e.utilisateur != null and e.utilisateur.actif} ? 'Désactiver' : 'Activer'"></span>
-                                </button>
-                            </form>
+                            <div class="actions-group">
+                                <a class="btn-app btn-app--icon btn-app--sm btn-app--secondary"
+                                   th:href="@{/admin/etudiants/{id}(id=${e.id})}"
+                                   title="Voir le détail" aria-label="Voir le détail">
+                                    <i data-lucide="eye" aria-hidden="true"></i>
+                                </a>
+                                <a class="btn-app btn-app--icon btn-app--sm btn-app--secondary"
+                                   th:href="@{/admin/etudiants/{id}/modifier(id=${e.id})}"
+                                   title="Modifier" aria-label="Modifier">
+                                    <i data-lucide="pencil" aria-hidden="true"></i>
+                                </a>
+                                <form method="post" th:action="@{/admin/etudiants/{id}/actif(id=${e.id})}">
+                                    <button type="submit" class="btn-app btn-app--sm btn-app--ghost"
+                                            title="Activer ou désactiver le compte">
+                                        <i data-lucide="user-x" aria-hidden="true"
+                                           th:if="${e.utilisateur != null and e.utilisateur.actif}"></i>
+                                        <i data-lucide="user-check" aria-hidden="true"
+                                           th:unless="${e.utilisateur != null and e.utilisateur.actif}"></i>
+                                        <span th:text="${e.utilisateur != null and e.utilisateur.actif} ? 'Désactiver' : 'Activer'"></span>
+                                    </button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                     </tbody>
@@ -117,7 +115,7 @@
         </div>
     </div>
 
-    <ul class="pagination-app">
+    <ul class="pagination-app" th:if="${pages.length > 1}">
         <li th:each="p : ${pages}">
             <a th:class="${p == page} ? 'page-btn is-active' : 'page-btn'"
                th:href="@{/admin/etudiants(page=${p}, search=${keyword}, classeId=${classeId})}"

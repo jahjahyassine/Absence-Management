@@ -6,49 +6,64 @@
 <head>
     <meta charset="UTF-8"/>
     <title>Matière — Gestion des Absences</title>
-    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}"/>
 </head>
 <body>
 <section layout:fragment="content">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="page-title mb-0"
-            th:text="${form.id != null} ? 'Modification d’une matière' : 'Nouvelle matière'">Nouvelle matière</h1>
-        <a class="btn btn-outline-secondary" th:href="@{/admin/matieres}">Retour à la liste</a>
+    <div class="page-header">
+        <div class="page-header__titles">
+            <h1 class="page-title" th:text="${form.id != null} ? 'Modification d’une matière' : 'Nouvelle matière'">Nouvelle matière</h1>
+            <p class="page-subtitle">Définissez le code, l'intitulé et le volume horaire de la matière.</p>
+        </div>
+        <div class="page-header__actions">
+            <a class="btn-app btn-app--secondary" th:href="@{/admin/matieres}">
+                <i data-lucide="arrow-left" aria-hidden="true"></i>
+                <span>Retour à la liste</span>
+            </a>
+        </div>
     </div>
-    <div th:if="${message}" class="alert alert-success" role="alert" th:text="${message}"></div>
-    <div th:if="${erreur}" class="alert alert-danger" role="alert" th:text="${erreur}"></div>
+
+    <div th:replace="~{fragments/alerts :: alerts}"></div>
 
     <form method="post"
           th:action="${form.id} != null ? @{/admin/matieres/{id}/modifier(id=${form.id})} : @{/admin/matieres/nouveau}"
           th:object="${form}">
-        <div class="row g-3">
-            <div class="col-md-4">
-                <label for="code" class="form-label">Code</label>
-                <input type="text" class="form-control" id="code" th:field="*{code}" maxlength="20"
-                       required="required"/>
-                <span class="text-danger d-block small" th:errors="*{code}"></span>
+        <div class="app-card">
+            <div class="app-card__header">Informations de la matière</div>
+            <div class="app-card__body">
+                <div class="form-grid">
+                    <div>
+                        <label for="code" class="form-label">Code <span class="required" aria-hidden="true">*</span></label>
+                        <input type="text" class="form-control" id="code" th:field="*{code}" maxlength="20"
+                               required="required" th:classappend="${#fields.hasErrors('code')} ? ' is-invalid' : ''"/>
+                        <span class="field-error" th:if="${#fields.hasErrors('code')}" th:errors="*{code}"></span>
+                    </div>
+                    <div>
+                        <label for="nom" class="form-label">Nom de la matière <span class="required" aria-hidden="true">*</span></label>
+                        <input type="text" class="form-control" id="nom" th:field="*{nom}" maxlength="100"
+                               required="required" th:classappend="${#fields.hasErrors('nom')} ? ' is-invalid' : ''"/>
+                        <span class="field-error" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}"></span>
+                    </div>
+                    <div class="form-grid__full">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" th:field="*{description}" rows="3"
+                                  maxlength="255" th:classappend="${#fields.hasErrors('description')} ? ' is-invalid' : ''"></textarea>
+                        <span class="field-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
+                    </div>
+                    <div>
+                        <label for="volumeHoraire" class="form-label">Volume horaire (heures)</label>
+                        <input type="number" class="form-control" id="volumeHoraire" th:field="*{volumeHoraire}" min="0"
+                               th:classappend="${#fields.hasErrors('volumeHoraire')} ? ' is-invalid' : ''"/>
+                        <span class="field-error" th:if="${#fields.hasErrors('volumeHoraire')}" th:errors="*{volumeHoraire}"></span>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <a class="btn-app btn-app--ghost" th:href="@{/admin/matieres}">Annuler</a>
+                    <button type="submit" class="btn-app btn-app--primary">
+                        <i data-lucide="save" aria-hidden="true"></i>
+                        <span>Enregistrer</span>
+                    </button>
+                </div>
             </div>
-            <div class="col-md-8">
-                <label for="nom" class="form-label">Nom de la matière</label>
-                <input type="text" class="form-control" id="nom" th:field="*{nom}" maxlength="100"
-                       required="required"/>
-                <span class="text-danger d-block small" th:errors="*{nom}"></span>
-            </div>
-            <div class="col-12">
-                <label for="description" class="form-label">Description</label>
-                <textarea class="form-control" id="description" th:field="*{description}" rows="3"
-                          maxlength="255"></textarea>
-                <span class="text-danger d-block small" th:errors="*{description}"></span>
-            </div>
-            <div class="col-md-4">
-                <label for="volumeHoraire" class="form-label">Volume horaire (heures)</label>
-                <input type="number" class="form-control" id="volumeHoraire" th:field="*{volumeHoraire}" min="0"/>
-                <span class="text-danger d-block small" th:errors="*{volumeHoraire}"></span>
-            </div>
-        </div>
-        <div class="mt-4 d-flex gap-2">
-            <button type="submit" class="btn btn-primary">Enregistrer</button>
-            <a class="btn btn-outline-secondary" th:href="@{/admin/matieres}">Annuler</a>
         </div>
     </form>
 </section>

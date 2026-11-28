@@ -1,0 +1,149 @@
+/* design-system.css — Tokens visuels Bionis SaaS (thème clair, accent indigo) */
+
+:root {
+    /* Surfaces & Arrière-plans */
+    --bg-app: #F8FAFC;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F1F5F9;
+    --bg-hover: #F8FAFC;
+
+    /* Bordures */
+    --border-color: #E2E8F0;
+    --border-strong: #CBD5E1;
+
+    /* Typographie */
+    --text-primary: #0F172A;
+    --text-secondary: #334155;
+    --text-muted: #64748B;
+    --text-subtle: #94A3B8;
+
+    /* Accent principal (Indigo) */
+    --accent: #4F46E5;
+    --accent-hover: #4338CA;
+    --accent-soft: #EEF2FF;
+    --accent-border: #C7D2FE;
+
+    /* Couleurs sémantiques */
+    --success: #10B981;
+    --success-bg: #ECFDF5;
+    --success-text: #065F46;
+    --success-border: #A7F3D0;
+
+    --warning: #F59E0B;
+    --warning-bg: #FFFBEB;
+    --warning-text: #92400E;
+    --warning-border: #FDE68A;
+
+    --danger: #EF4444;
+    --danger-bg: #FEF2F2;
+    --danger-text: #991B1B;
+    --danger-border: #FECACA;
+
+    --info: #3B82F6;
+    --info-bg: #EFF6FF;
+    --info-text: #1E40AF;
+    --info-border: #BFDBFE;
+
+    /* Typographie & Échelle */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --fs-xs: 0.75rem;      /* 12px */
+    --fs-sm: 0.8125rem;    /* 13px */
+    --fs-base: 0.875rem;   /* 14px */
+    --fs-md: 0.9375rem;    /* 15px */
+    --fs-lg: 1.125rem;     /* 18px */
+    --fs-xl: 1.375rem;     /* 22px */
+    --fs-2xl: 1.75rem;     /* 28px */
+
+    /* Espacements */
+    --sp-1: 4px;
+    --sp-2: 8px;
+    --sp-3: 12px;
+    --sp-4: 16px;
+    --sp-5: 20px;
+    --sp-6: 24px;
+    --sp-8: 32px;
+
+    /* Rayons */
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-full: 9999px;
+
+    /* Ombres sobres */
+    --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+
+    /* Dimensions Layout */
+    --sidebar-width: 256px;
+    --topbar-height: 60px;
+
+    /* Transitions */
+    --transition: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Correspondance Bootstrap 5.3 */
+    --bs-primary: var(--accent);
+    --bs-primary-rgb: 79, 70, 229;
+    --bs-body-bg: var(--bg-app);
+    --bs-body-color: var(--text-secondary);
+    --bs-border-color: var(--border-color);
+    --bs-heading-color: var(--text-primary);
+    --bs-link-color: var(--accent);
+    --bs-link-hover-color: var(--accent-hover);
+    --bs-body-font-family: var(--font-sans);
+    --bs-body-font-size: var(--fs-base);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    font-size: 16px;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-app);
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+a:hover {
+    color: var(--accent-hover);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+svg.lucide {
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.85;
+    flex-shrink: 0;
+}

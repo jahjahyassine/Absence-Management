@@ -12,53 +12,40 @@
     <div class="page-header">
         <div class="page-header__titles">
             <h1 class="page-title">Saisie des absences</h1>
-            <p class="page-subtitle">Sélectionnez les étudiants absents puis enregistrez la séance.</p>
+            <p class="page-subtitle">Cochez les étudiants absents pour cette séance puis validez l'appel.</p>
         </div>
         <div class="page-header__actions">
-            <a class="btn-app btn-app--ghost" th:href="@{/enseignant/seances}">
-                <i class="bi bi-arrow-left" aria-hidden="true"></i> Retour aux séances
+            <a class="btn-app btn-app--secondary" th:href="@{/enseignant/seances}">
+                <i data-lucide="arrow-left" aria-hidden="true"></i>
+                <span>Retour aux séances</span>
             </a>
         </div>
     </div>
 
-    <div th:if="${message}" class="flash flash--success" role="alert">
-        <i class="bi bi-check-circle flash__icon" aria-hidden="true"></i>
-        <span class="flash__text" th:text="${message}"></span>
-    </div>
-    <div th:if="${erreur}" class="flash flash--error" role="alert">
-        <i class="bi bi-x-circle flash__icon" aria-hidden="true"></i>
-        <span class="flash__text" th:text="${erreur}"></span>
-    </div>
+    <div th:replace="~{fragments/alerts :: alerts}"></div>
 
     <div class="app-card">
         <div class="app-card__header">
             <span>Séance concernée</span>
-            <span class="status-badge status-badge--info">
-                <i class="bi bi-calendar-event" aria-hidden="true"></i>
-                <span th:text="${seance.dateSeance}"></span>
-            </span>
+            <span class="status-badge status-badge--indigo tabular" th:text="${seance.dateSeance}"></span>
         </div>
         <div class="app-card__body">
             <div class="detail-grid">
                 <div>
-                    <span class="page-subtitle">Classe</span>
-                    <div th:text="${seance.affectation.classe.nom}"></div>
+                    <div class="detail-item__label">Classe</div>
+                    <div class="detail-item__value" th:text="${seance.affectation.classe.nom}"></div>
                 </div>
                 <div>
-                    <span class="page-subtitle">Matière</span>
-                    <div th:text="${seance.affectation.matiere.nom}"></div>
+                    <div class="detail-item__label">Matière</div>
+                    <div class="detail-item__value" th:text="${seance.affectation.matiere.nom}"></div>
                 </div>
                 <div>
-                    <span class="page-subtitle">Date</span>
-                    <div th:text="${seance.dateSeance}"></div>
+                    <div class="detail-item__label">Horaires</div>
+                    <div class="detail-item__value tabular" th:text="${seance.heureDebut + ' — ' + seance.heureFin}"></div>
                 </div>
                 <div>
-                    <span class="page-subtitle">Horaires</span>
-                    <div th:text="${seance.heureDebut + ' — ' + seance.heureFin}"></div>
-                </div>
-                <div>
-                    <span class="page-subtitle">Salle</span>
-                    <div th:text="${seance.salle}"></div>
+                    <div class="detail-item__label">Salle</div>
+                    <div class="detail-item__value" th:text="${seance.salle}"></div>
                 </div>
             </div>
         </div>
@@ -67,12 +54,22 @@
     <form method="post" th:action="@{/enseignant/absences/seance/{seanceId}(seanceId=${seance.id})}">
         <div class="app-card">
             <div class="app-card__header">
-                <span>Cocher les étudiants absents</span>
-                <span class="status-badge status-badge--info">Sélection multiple</span>
+                <span>Liste d'appel (<span th:text="${etudiants.size()}">0</span> étudiants)</span>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <span class="input-icon">
+                        <i data-lucide="search" aria-hidden="true"></i>
+                        <input type="search" class="form-control form-control-sm" data-student-filter
+                               placeholder="Filtrer un étudiant..." aria-label="Filtrer un étudiant"/>
+                    </span>
+                    <button type="button" class="btn-app btn-app--sm btn-app--secondary" data-absence-select-all>
+                        Tout cocher
+                    </button>
+                </div>
             </div>
             <div class="app-card__body">
                 <div th:if="${etudiants.isEmpty()}" class="empty-state">
-                    <i class="bi bi-people empty-state__icon" aria-hidden="true"></i>
+                    <div class="empty-state__icon"><i data-lucide="users" aria-hidden="true"></i></div>
+                    <p class="empty-state__title">Aucun étudiant inscrit</p>
                     <p class="empty-state__text">Aucun étudiant n'est inscrit dans la classe de cette séance.</p>
                 </div>
                 <div th:unless="${etudiants.isEmpty()}" class="student-grid">
@@ -82,11 +79,11 @@
                         <span class="student-card__meta">
                             <span class="student-card__name" th:text="${e.utilisateur.nom + ' ' + e.utilisateur.prenom}"></span>
                             <span class="student-card__number" th:text="${e.numeroInscription}"></span>
-                            <span class="status-badge status-badge--danger"
-                                  th:if="${dejaAbsents[e.id]}">Déjà absent</span>
+                            <span class="status-badge status-badge--danger mt-1"
+                                  th:if="${dejaAbsents[e.id]}">Déjà enregistré absent</span>
                         </span>
-                        <span class="d-flex flex-column align-items-center gap-1">
-                            <span class="form-label">Absent</span>
+                        <span class="student-card__toggle">
+                            <span class="detail-item__label mb-0">Absent</span>
                             <input class="student-card__check" type="checkbox" name="etudiantIds"
                                    th:id="'etudiant-' + ${e.id}" th:value="${e.id}"
                                    th:checked="${dejaAbsents[e.id]}" th:disabled="${dejaAbsents[e.id]}"
@@ -96,17 +93,20 @@
                 </div>
             </div>
         </div>
-        <div class="action-bar">
+
+        <div class="action-bar" th:unless="${etudiants.isEmpty()}">
             <span class="action-bar__count">
-                <span data-absence-count>0</span> absent(s) sélectionné(s)
+                <span data-absence-count>0</span> nouvel(s) absent(s) sélectionné(s)
             </span>
             <div class="action-bar__actions">
                 <button type="button" class="btn-app btn-app--sm btn-app--ghost" data-absence-uncheck>
-                    <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Tout décocher
+                    <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                    <span>Tout décocher</span>
                 </button>
-                <a class="btn-app btn-app--sm btn-app--ghost" th:href="@{/enseignant/seances}">Annuler</a>
+                <a class="btn-app btn-app--sm btn-app--secondary" th:href="@{/enseignant/seances}">Annuler</a>
                 <button type="submit" class="btn-app btn-app--primary">
-                    <i class="bi bi-check2-circle" aria-hidden="true"></i> Enregistrer les absences
+                    <i data-lucide="check-circle-2" aria-hidden="true"></i>
+                    <span>Enregistrer les absences</span>
                 </button>
             </div>
         </div>

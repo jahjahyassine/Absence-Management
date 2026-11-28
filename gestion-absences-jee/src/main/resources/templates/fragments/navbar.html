@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="fr">
+<body>
+<header class="app-topbar" th:fragment="navbar" sec:authorize="isAuthenticated()">
+    <div class="topbar__left">
+        <button type="button" class="btn-app btn-app--icon btn-app--secondary topbar__toggle"
+                data-sidebar-toggle aria-controls="appSidebar" aria-expanded="false"
+                aria-label="Afficher le menu">
+            <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+        <nav class="topbar__breadcrumb" aria-label="Fil d'Ariane">
+            <span class="topbar__breadcrumb-brand">ENSAM Casablanca</span>
+            <span class="topbar__breadcrumb-sep">/</span>
+            <span class="topbar__breadcrumb-current" sec:authorize="hasRole('ADMIN')">Administration</span>
+            <span class="topbar__breadcrumb-current" sec:authorize="hasRole('ENSEIGNANT')">Espace Enseignant</span>
+            <span class="topbar__breadcrumb-current" sec:authorize="hasRole('ETUDIANT')">Espace Étudiant</span>
+        </nav>
+    </div>
+    <div class="topbar__right">
+        <div class="user-pill">
+            <span class="user-avatar"
+                  th:text="${#strings.substring(#authentication.name, 0, 2).toUpperCase()}">US</span>
+            <span class="user-pill__email" th:text="${#authentication.name}">utilisateur@ensam.ma</span>
+            <span class="status-badge status-badge--indigo" sec:authorize="hasRole('ADMIN')">Admin</span>
+            <span class="status-badge status-badge--info" sec:authorize="hasRole('ENSEIGNANT')">Enseignant</span>
+            <span class="status-badge status-badge--success" sec:authorize="hasRole('ETUDIANT')">Étudiant</span>
+        </div>
+    </div>
+</header>
+</body>
+</html>

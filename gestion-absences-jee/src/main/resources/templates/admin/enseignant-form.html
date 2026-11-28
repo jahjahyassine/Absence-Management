@@ -6,55 +6,70 @@
 <head>
     <meta charset="UTF-8"/>
     <title>Enseignant — Gestion des Absences</title>
-    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}"/>
 </head>
 <body>
 <section layout:fragment="content">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="page-title mb-0"
-            th:text="${id != null} ? 'Modification d’un enseignant' : 'Nouvel enseignant'">Nouvel enseignant</h1>
-        <a class="btn btn-outline-secondary" th:href="@{/admin/enseignants}">Retour à la liste</a>
+    <div class="page-header">
+        <div class="page-header__titles">
+            <h1 class="page-title" th:text="${id != null} ? 'Modification d’un enseignant' : 'Nouvel enseignant'">Nouvel enseignant</h1>
+            <p class="page-subtitle">Renseignez les coordonnées et le matricule de l'enseignant.</p>
+        </div>
+        <div class="page-header__actions">
+            <a class="btn-app btn-app--secondary" th:href="@{/admin/enseignants}">
+                <i data-lucide="arrow-left" aria-hidden="true"></i>
+                <span>Retour à la liste</span>
+            </a>
+        </div>
     </div>
-    <div th:if="${message}" class="alert alert-success" role="alert" th:text="${message}"></div>
-    <div th:if="${erreur}" class="alert alert-danger" role="alert" th:text="${erreur}"></div>
+
+    <div th:replace="~{fragments/alerts :: alerts}"></div>
 
     <form method="post"
           th:action="${id != null} ? @{/admin/enseignants/{id}/modifier(id=${id})} : @{/admin/enseignants/nouveau}"
           th:object="${form}">
-        <div class="row g-3">
-            <div class="col-md-6">
-                <label for="nom" class="form-label">Nom</label>
-                <input type="text" class="form-control" id="nom" th:field="*{nom}" maxlength="100"
-                       required="required"/>
-                <span class="text-danger d-block small" th:errors="*{nom}"></span>
+        <div class="app-card">
+            <div class="app-card__header">Informations de l'enseignant</div>
+            <div class="app-card__body">
+                <div class="form-grid">
+                    <div>
+                        <label for="nom" class="form-label">Nom <span class="required" aria-hidden="true">*</span></label>
+                        <input type="text" class="form-control" id="nom" th:field="*{nom}" maxlength="100"
+                               required="required" th:classappend="${#fields.hasErrors('nom')} ? ' is-invalid' : ''"/>
+                        <span class="field-error" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}"></span>
+                    </div>
+                    <div>
+                        <label for="prenom" class="form-label">Prénom <span class="required" aria-hidden="true">*</span></label>
+                        <input type="text" class="form-control" id="prenom" th:field="*{prenom}" maxlength="100"
+                               required="required" th:classappend="${#fields.hasErrors('prenom')} ? ' is-invalid' : ''"/>
+                        <span class="field-error" th:if="${#fields.hasErrors('prenom')}" th:errors="*{prenom}"></span>
+                    </div>
+                    <div>
+                        <label for="email" class="form-label">Adresse e-mail <span class="required" aria-hidden="true">*</span></label>
+                        <input type="email" class="form-control" id="email" th:field="*{email}" maxlength="150"
+                               required="required" th:classappend="${#fields.hasErrors('email')} ? ' is-invalid' : ''"/>
+                        <span class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+                    </div>
+                    <div>
+                        <label for="matricule" class="form-label">Matricule <span class="required" aria-hidden="true">*</span></label>
+                        <input type="text" class="form-control" id="matricule" th:field="*{matricule}" maxlength="50"
+                               required="required" th:classappend="${#fields.hasErrors('matricule')} ? ' is-invalid' : ''"/>
+                        <span class="field-error" th:if="${#fields.hasErrors('matricule')}" th:errors="*{matricule}"></span>
+                    </div>
+                    <div class="form-grid__full">
+                        <label for="specialite" class="form-label">Spécialité</label>
+                        <input type="text" class="form-control" id="specialite" th:field="*{specialite}" maxlength="100"
+                               th:classappend="${#fields.hasErrors('specialite')} ? ' is-invalid' : ''"/>
+                        <span class="field-error" th:if="${#fields.hasErrors('specialite')}" th:errors="*{specialite}"></span>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <a class="btn-app btn-app--ghost" th:href="@{/admin/enseignants}">Annuler</a>
+                    <button type="submit" class="btn-app btn-app--primary">
+                        <i data-lucide="save" aria-hidden="true"></i>
+                        <span>Enregistrer</span>
+                    </button>
+                </div>
             </div>
-            <div class="col-md-6">
-                <label for="prenom" class="form-label">Prénom</label>
-                <input type="text" class="form-control" id="prenom" th:field="*{prenom}" maxlength="100"
-                       required="required"/>
-                <span class="text-danger d-block small" th:errors="*{prenom}"></span>
-            </div>
-            <div class="col-md-6">
-                <label for="email" class="form-label">Adresse e-mail</label>
-                <input type="email" class="form-control" id="email" th:field="*{email}" maxlength="150"
-                       required="required"/>
-                <span class="text-danger d-block small" th:errors="*{email}"></span>
-            </div>
-            <div class="col-md-6">
-                <label for="matricule" class="form-label">Matricule</label>
-                <input type="text" class="form-control" id="matricule" th:field="*{matricule}" maxlength="50"
-                       required="required"/>
-                <span class="text-danger d-block small" th:errors="*{matricule}"></span>
-            </div>
-            <div class="col-md-6">
-                <label for="specialite" class="form-label">Spécialité</label>
-                <input type="text" class="form-control" id="specialite" th:field="*{specialite}" maxlength="100"/>
-                <span class="text-danger d-block small" th:errors="*{specialite}"></span>
-            </div>
-        </div>
-        <div class="mt-4 d-flex gap-2">
-            <button type="submit" class="btn btn-primary">Enregistrer</button>
-            <a class="btn btn-outline-secondary" th:href="@{/admin/enseignants}">Annuler</a>
         </div>
     </form>
 </section>

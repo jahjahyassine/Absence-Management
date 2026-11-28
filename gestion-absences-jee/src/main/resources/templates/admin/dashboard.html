@@ -12,93 +12,121 @@
     <div class="page-header">
         <div class="page-header__titles">
             <h1 class="page-title">Tableau de bord</h1>
-            <p class="page-subtitle">Vue d'ensemble des étudiants et des absences enregistrées.</p>
+            <p class="page-subtitle">Vue d'ensemble des étudiants inscrits et du suivi des absences.</p>
+        </div>
+        <div class="page-header__actions">
+            <a class="btn-app btn-app--secondary" th:href="@{/admin/justificatifs}">
+                <i data-lucide="file-check-2" aria-hidden="true"></i>
+                <span>Justificatifs</span>
+            </a>
+            <a class="btn-app btn-app--primary" th:href="@{/admin/absences}">
+                <i data-lucide="calendar-x-2" aria-hidden="true"></i>
+                <span>Toutes les absences</span>
+            </a>
         </div>
     </div>
 
-    <div th:if="${message}" class="flash flash--success" role="alert">
-        <i class="bi bi-check-circle flash__icon" aria-hidden="true"></i>
-        <span class="flash__text" th:text="${message}"></span>
-    </div>
-    <div th:if="${erreur}" class="flash flash--error" role="alert">
-        <i class="bi bi-x-circle flash__icon" aria-hidden="true"></i>
-        <span class="flash__text" th:text="${erreur}"></span>
-    </div>
+    <div th:replace="~{fragments/alerts :: alerts}"></div>
 
     <div class="stat-grid">
-        <div class="app-card stat-card">
-            <span class="stat-card__icon stat-card__icon--navy"><i class="bi bi-people" aria-hidden="true"></i></span>
-            <div class="stat-card__body">
-                <div class="stat-card__value" th:text="${stats.nbEtudiants}"></div>
-                <div class="stat-card__label">Étudiants inscrits</div>
+        <div class="stat-card">
+            <div class="stat-card__top">
+                <span class="stat-card__label">Étudiants inscrits</span>
+                <span class="stat-card__icon stat-card__icon--indigo">
+                    <i data-lucide="graduation-cap" aria-hidden="true"></i>
+                </span>
             </div>
+            <div class="stat-card__value" th:text="${stats.nbEtudiants}">0</div>
+            <span class="stat-card__hint">Effectif total suivi</span>
         </div>
-        <div class="app-card stat-card">
-            <span class="stat-card__icon stat-card__icon--info"><i class="bi bi-calendar-check" aria-hidden="true"></i></span>
-            <div class="stat-card__body">
-                <div class="stat-card__value" th:text="${stats.nbAbsences}"></div>
-                <div class="stat-card__label">Absences enregistrées</div>
+
+        <div class="stat-card">
+            <div class="stat-card__top">
+                <span class="stat-card__label">Absences enregistrées</span>
+                <span class="stat-card__icon stat-card__icon--info">
+                    <i data-lucide="calendar-x-2" aria-hidden="true"></i>
+                </span>
             </div>
+            <div class="stat-card__value" th:text="${stats.nbAbsences}">0</div>
+            <span class="stat-card__hint">Total cumulé</span>
         </div>
-        <div class="app-card stat-card">
-            <span class="stat-card__icon stat-card__icon--success"><i class="bi bi-check-circle" aria-hidden="true"></i></span>
-            <div class="stat-card__body">
-                <div class="stat-card__value" th:text="${stats.justifiees}"></div>
-                <div class="stat-card__label">Absences justifiées</div>
+
+        <div class="stat-card">
+            <div class="stat-card__top">
+                <span class="stat-card__label">Absences justifiées</span>
+                <span class="stat-card__icon stat-card__icon--success">
+                    <i data-lucide="check-circle-2" aria-hidden="true"></i>
+                </span>
             </div>
+            <div class="stat-card__value" th:text="${stats.justifiees}">0</div>
+            <span class="stat-card__hint">Justificatifs acceptés</span>
         </div>
-        <div class="app-card stat-card">
-            <span class="stat-card__icon stat-card__icon--danger"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
-            <div class="stat-card__body">
-                <div class="stat-card__value" th:text="${stats.nonJustifiees}"></div>
-                <div class="stat-card__label">Absences non justifiées</div>
+
+        <div class="stat-card">
+            <div class="stat-card__top">
+                <span class="stat-card__label">Absences non justifiées</span>
+                <span class="stat-card__icon stat-card__icon--danger">
+                    <i data-lucide="alert-triangle" aria-hidden="true"></i>
+                </span>
             </div>
+            <div class="stat-card__value" th:text="${stats.nonJustifiees}">0</div>
+            <span class="stat-card__hint">En attente ou sans justificatif</span>
         </div>
     </div>
 
     <div class="row g-4">
         <div class="col-lg-6">
             <div class="app-card h-100">
-                <div class="app-card__header">Répartition par classe</div>
+                <div class="app-card__header">
+                    <span>Répartition par classe</span>
+                    <span class="status-badge status-badge--neutral" th:text="${stats.parClasse.size()} + ' classes'">0 classes</span>
+                </div>
                 <div class="app-card__body">
                     <div th:if="${stats.parClasse.isEmpty()}" class="empty-state">
-                        <i class="bi bi-mortarboard empty-state__icon" aria-hidden="true"></i>
+                        <div class="empty-state__icon"><i data-lucide="building-2" aria-hidden="true"></i></div>
+                        <p class="empty-state__title">Aucune donnée</p>
                         <p class="empty-state__text">Aucune absence enregistrée par classe.</p>
                     </div>
-                    <div th:unless="${stats.parClasse.isEmpty()}">
+                    <div th:unless="${stats.parClasse.isEmpty()}" class="bar-list">
                         <div class="bar-row" th:each="e : ${stats.parClasse}">
-                            <span th:text="${e.key}"></span>
+                            <span class="bar-row__label" th:text="${e.key}"></span>
                             <div class="bar-track">
                                 <div class="bar-fill"
                                      th:style="'width: ' + ${stats.nbAbsences > 0 ? (e.value * 100 / stats.nbAbsences) : 0} + '%'"></div>
                             </div>
-                            <span th:text="${e.value}"></span>
+                            <span class="bar-row__value" th:text="${e.value}"></span>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+
         <div class="col-lg-6">
             <div class="app-card h-100">
-                <div class="app-card__header">Répartition par matière</div>
+                <div class="app-card__header">
+                    <span>Répartition par matière</span>
+                    <span class="status-badge status-badge--neutral" th:text="${stats.parMatiere.size()} + ' matières'">0 matières</span>
+                </div>
                 <div class="app-card__body">
                     <div th:if="${stats.parMatiere.isEmpty()}" class="empty-state">
-                        <i class="bi bi-book empty-state__icon" aria-hidden="true"></i>
+                        <div class="empty-state__icon"><i data-lucide="book-open" aria-hidden="true"></i></div>
+                        <p class="empty-state__title">Aucune donnée</p>
                         <p class="empty-state__text">Aucune absence enregistrée par matière.</p>
                     </div>
-                    <div th:unless="${stats.parMatiere.isEmpty()}">
+                    <div th:unless="${stats.parMatiere.isEmpty()}" class="bar-list">
                         <div class="bar-row" th:each="e : ${stats.parMatiere}">
-                            <span th:text="${e.key}"></span>
+                            <span class="bar-row__label" th:text="${e.key}"></span>
                             <div class="bar-track">
-                                <div class="bar-fill bar-fill--navy"
+                                <div class="bar-fill bar-fill--info"
                                      th:style="'width: ' + ${stats.nbAbsences > 0 ? (e.value * 100 / stats.nbAbsences) : 0} + '%'"></div>
                             </div>
-                            <span th:text="${e.value}"></span>
+                            <span class="bar-row__value" th:text="${e.value}"></span>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+
         <div class="col-12">
             <div class="app-card">
                 <div class="app-card__header">
@@ -107,34 +135,31 @@
                 </div>
                 <div class="app-card__body app-card__body--flush">
                     <div th:if="${stats.etudiantsTauxEleve.isEmpty()}" class="empty-state">
-                        <i class="bi bi-check2-circle empty-state__icon" aria-hidden="true"></i>
+                        <div class="empty-state__icon"><i data-lucide="check-circle-2" aria-hidden="true"></i></div>
+                        <p class="empty-state__title">Aucun dépassement de seuil</p>
                         <p class="empty-state__text">Aucun étudiant n'a atteint le seuil d'absences non justifiées.</p>
                     </div>
-                    <table th:unless="${stats.etudiantsTauxEleve.isEmpty()}" class="table-app">
-                        <thead>
-                        <tr>
-                            <th>Étudiant</th>
-                            <th class="cell-num">Absences non justifiées</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr th:each="e : ${stats.etudiantsTauxEleve}">
-                            <td th:text="${e.key}"></td>
-                            <td class="cell-num">
-                                <span class="status-badge status-badge--danger" th:text="${e.value}"></span>
-                            </td>
-                        </tr>
-                        </tbody>
-                    </table>
+                    <div th:unless="${stats.etudiantsTauxEleve.isEmpty()}" class="table-responsive">
+                        <table class="table-app">
+                            <thead>
+                            <tr>
+                                <th>Étudiant</th>
+                                <th class="cell-num">Absences non justifiées</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="e : ${stats.etudiantsTauxEleve}">
+                                <td class="cell-primary" th:text="${e.key}"></td>
+                                <td class="cell-num">
+                                    <span class="status-badge status-badge--danger tabular" th:text="${e.value}"></span>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-
-    <div class="page-header__actions mt-4">
-        <a class="btn-app btn-app--secondary" th:href="@{/admin/absences}">
-            <i class="bi bi-arrow-right" aria-hidden="true"></i> Consulter toutes les absences
-        </a>
     </div>
 </section>
 </body>

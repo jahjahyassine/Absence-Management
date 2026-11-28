@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<body>
+<div th:fragment="alerts">
+    <div th:if="${message}" class="flash flash--success" role="alert">
+        <i data-lucide="check-circle-2" aria-hidden="true"></i>
+        <span class="flash__text" th:text="${message}"></span>
+    </div>
+    <div th:if="${erreur}" class="flash flash--error" role="alert">
+        <i data-lucide="alert-circle" aria-hidden="true"></i>
+        <span class="flash__text" th:text="${erreur}"></span>
+    </div>
+</div>
+</body>
+</html>

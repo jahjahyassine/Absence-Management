@@ -6,51 +6,74 @@
 <head>
     <meta charset="UTF-8"/>
     <title>Modification d'une absence — Gestion des Absences</title>
-    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}"/>
 </head>
 <body>
 <section layout:fragment="content">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="page-title mb-0">Modification d'une absence</h1>
-        <a class="btn btn-outline-secondary" th:href="@{/enseignant/absences}">Retour à la liste</a>
+    <div class="page-header">
+        <div class="page-header__titles">
+            <h1 class="page-title">Modification d'une absence</h1>
+            <p class="page-subtitle">Ajustez la durée ou le motif de l'absence enregistrée.</p>
+        </div>
+        <div class="page-header__actions">
+            <a class="btn-app btn-app--secondary" th:href="@{/enseignant/absences}">
+                <i data-lucide="arrow-left" aria-hidden="true"></i>
+                <span>Retour à la liste</span>
+            </a>
+        </div>
     </div>
-    <div th:if="${message}" class="alert alert-success" role="alert" th:text="${message}"></div>
-    <div th:if="${erreur}" class="alert alert-danger" role="alert" th:text="${erreur}"></div>
 
-    <div class="card mb-4">
-        <div class="card-header">Absence enregistrée</div>
-        <div class="card-body">
-            <dl class="row mb-0">
-                <dt class="col-sm-3">Étudiant</dt>
-                <dd class="col-sm-9"
-                    th:text="${item.etudiant.utilisateur.nom + ' ' + item.etudiant.utilisateur.prenom}"></dd>
-                <dt class="col-sm-3">Date de séance</dt>
-                <dd class="col-sm-9" th:text="${item.seance.dateSeance}"></dd>
-                <dt class="col-sm-3">Classe</dt>
-                <dd class="col-sm-9" th:text="${item.seance.affectation.classe.nom}"></dd>
-                <dt class="col-sm-3">Matière</dt>
-                <dd class="col-sm-9" th:text="${item.seance.affectation.matiere.nom}"></dd>
-            </dl>
+    <div th:replace="~{fragments/alerts :: alerts}"></div>
+
+    <div class="app-card">
+        <div class="app-card__header">Absence enregistrée</div>
+        <div class="app-card__body">
+            <div class="detail-grid">
+                <div>
+                    <div class="detail-item__label">Étudiant</div>
+                    <div class="detail-item__value" th:text="${item.etudiant.utilisateur.nom + ' ' + item.etudiant.utilisateur.prenom}"></div>
+                </div>
+                <div>
+                    <div class="detail-item__label">Date de séance</div>
+                    <div class="detail-item__value tabular" th:text="${item.seance.dateSeance}"></div>
+                </div>
+                <div>
+                    <div class="detail-item__label">Classe</div>
+                    <div class="detail-item__value" th:text="${item.seance.affectation.classe.nom}"></div>
+                </div>
+                <div>
+                    <div class="detail-item__label">Matière</div>
+                    <div class="detail-item__value" th:text="${item.seance.affectation.matiere.nom}"></div>
+                </div>
+            </div>
         </div>
     </div>
 
     <form method="post" th:action="@{/enseignant/absences/{id}/modifier(id=${item.id})}" th:object="${form}">
-        <div class="row g-3">
-            <div class="col-md-4">
-                <label for="duree" class="form-label">Durée (minutes)</label>
-                <input type="number" class="form-control" id="duree" min="0" th:field="*{duree}"
-                       required="required"/>
-                <span class="text-danger d-block small" th:errors="*{duree}"></span>
+        <div class="app-card">
+            <div class="app-card__header">Détails modifiables</div>
+            <div class="app-card__body">
+                <div class="form-grid">
+                    <div>
+                        <label for="duree" class="form-label">Durée (minutes) <span class="required" aria-hidden="true">*</span></label>
+                        <input type="number" class="form-control" id="duree" min="0" th:field="*{duree}" required="required"
+                               th:classappend="${#fields.hasErrors('duree')} ? ' is-invalid' : ''"/>
+                        <span class="field-error" th:if="${#fields.hasErrors('duree')}" th:errors="*{duree}"></span>
+                    </div>
+                    <div>
+                        <label for="motif" class="form-label">Motif</label>
+                        <input type="text" class="form-control" id="motif" maxlength="255" th:field="*{motif}"
+                               th:classappend="${#fields.hasErrors('motif')} ? ' is-invalid' : ''"/>
+                        <span class="field-error" th:if="${#fields.hasErrors('motif')}" th:errors="*{motif}"></span>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <a class="btn-app btn-app--ghost" th:href="@{/enseignant/absences}">Annuler</a>
+                    <button type="submit" class="btn-app btn-app--primary">
+                        <i data-lucide="save" aria-hidden="true"></i>
+                        <span>Enregistrer</span>
+                    </button>
+                </div>
             </div>
-            <div class="col-md-8">
-                <label for="motif" class="form-label">Motif</label>
-                <input type="text" class="form-control" id="motif" maxlength="255" th:field="*{motif}"/>
-                <span class="text-danger d-block small" th:errors="*{motif}"></span>
-            </div>
-        </div>
-        <div class="mt-4 d-flex gap-2">
-            <button type="submit" class="btn btn-primary">Enregistrer</button>
-            <a class="btn btn-outline-secondary" th:href="@{/enseignant/absences}">Annuler</a>
         </div>
     </form>
 </section>

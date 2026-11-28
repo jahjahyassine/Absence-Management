@@ -6,52 +6,76 @@
 <head>
     <meta charset="UTF-8"/>
     <title>Déposer un justificatif — Gestion des Absences</title>
-    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}"/>
 </head>
 <body>
 <section layout:fragment="content">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="page-title mb-0">Déposer un justificatif</h1>
-        <a class="btn btn-outline-secondary" th:href="@{/etudiant/justificatifs}">Retour à la liste</a>
+    <div class="page-header">
+        <div class="page-header__titles">
+            <h1 class="page-title">Déposer un justificatif</h1>
+            <p class="page-subtitle">Joignez un document officiel (PDF, PNG ou JPG, 5 Mo maximum).</p>
+        </div>
+        <div class="page-header__actions">
+            <a class="btn-app btn-app--secondary" th:href="@{/etudiant/justificatifs}">
+                <i data-lucide="arrow-left" aria-hidden="true"></i>
+                <span>Mes justificatifs</span>
+            </a>
+        </div>
     </div>
-    <div th:if="${message}" class="alert alert-success" role="alert" th:text="${message}"></div>
-    <div th:if="${erreur}" class="alert alert-danger" role="alert" th:text="${erreur}"></div>
 
-    <div class="card mb-4" th:if="${absence != null}">
-        <div class="card-header">Absence concernée</div>
-        <div class="card-body">
-            <dl class="row mb-0">
-                <dt class="col-sm-3">Date de séance</dt>
-                <dd class="col-sm-9" th:text="${absence.seance.dateSeance}"></dd>
-                <dt class="col-sm-3">Matière</dt>
-                <dd class="col-sm-9" th:text="${absence.seance.affectation.matiere.nom}"></dd>
-                <dt class="col-sm-3">Durée</dt>
-                <dd class="col-sm-9" th:text="${absence.duree + ' min'}"></dd>
-            </dl>
+    <div th:replace="~{fragments/alerts :: alerts}"></div>
+
+    <div class="app-card" th:if="${absence != null}">
+        <div class="app-card__header">Absence concernée</div>
+        <div class="app-card__body">
+            <div class="detail-grid">
+                <div>
+                    <div class="detail-item__label">Date de séance</div>
+                    <div class="detail-item__value tabular" th:text="${absence.seance.dateSeance}"></div>
+                </div>
+                <div>
+                    <div class="detail-item__label">Matière</div>
+                    <div class="detail-item__value" th:text="${absence.seance.affectation.matiere.nom}"></div>
+                </div>
+                <div>
+                    <div class="detail-item__label">Durée</div>
+                    <div class="detail-item__value tabular" th:text="${absence.duree + ' min'}"></div>
+                </div>
+            </div>
         </div>
     </div>
 
     <form method="post" enctype="multipart/form-data"
           th:action="@{/etudiant/justificatifs/nouveau}" th:object="${form}">
         <input type="hidden" th:field="*{absenceId}"/>
-        <div class="row g-3">
-            <div class="col-12">
-                <label for="motif" class="form-label">Motif du justificatif</label>
-                <textarea class="form-control" id="motif" rows="3" maxlength="255"
-                          th:field="*{motif}" required="required"></textarea>
-                <span class="text-danger d-block small" th:errors="*{motif}"></span>
+        <div class="app-card">
+            <div class="app-card__header">Pièce justificative</div>
+            <div class="app-card__body">
+                <div class="form-grid">
+                    <div class="form-grid__full">
+                        <label for="motif" class="form-label">Motif du justificatif <span class="required" aria-hidden="true">*</span></label>
+                        <textarea class="form-control" id="motif" rows="3" maxlength="255"
+                                  th:field="*{motif}" required="required"
+                                  placeholder="Expliquez brièvement le motif de votre absence..."
+                                  th:classappend="${#fields.hasErrors('motif')} ? ' is-invalid' : ''"></textarea>
+                        <span class="field-error" th:if="${#fields.hasErrors('motif')}" th:errors="*{motif}"></span>
+                    </div>
+                    <div class="form-grid__full">
+                        <label for="fichier" class="form-label">Fichier justificatif <span class="required" aria-hidden="true">*</span></label>
+                        <input type="file" class="form-control" id="fichier" th:field="*{fichier}"
+                               accept=".pdf,.png,.jpg,.jpeg" required="required"
+                               th:classappend="${#fields.hasErrors('fichier')} ? ' is-invalid' : ''"/>
+                        <div class="form-text mt-1">Formats acceptés : PDF, PNG ou JPG — 5 Mo maximum.</div>
+                        <span class="field-error" th:if="${#fields.hasErrors('fichier')}" th:errors="*{fichier}"></span>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <a class="btn-app btn-app--ghost" th:href="@{/etudiant/justificatifs}">Annuler</a>
+                    <button type="submit" class="btn-app btn-app--primary">
+                        <i data-lucide="upload" aria-hidden="true"></i>
+                        <span>Soumettre le justificatif</span>
+                    </button>
+                </div>
             </div>
-            <div class="col-12">
-                <label for="fichier" class="form-label">Fichier justificatif</label>
-                <input type="file" class="form-control" id="fichier" th:field="*{fichier}"
-                       accept=".pdf,.png,.jpg,.jpeg" required="required"/>
-                <div class="form-text">Formats acceptés : PDF, PNG ou JPG — 5 Mo maximum.</div>
-                <span class="text-danger d-block small" th:errors="*{fichier}"></span>
-            </div>
-        </div>
-        <div class="mt-4 d-flex gap-2">
-            <button type="submit" class="btn btn-primary">Soumettre le justificatif</button>
-            <a class="btn btn-outline-secondary" th:href="@{/etudiant/justificatifs}">Annuler</a>
         </div>
     </form>
 </section>

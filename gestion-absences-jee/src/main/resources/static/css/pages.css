@@ -1,0 +1,347 @@
+/* pages.css — Styles spécifiques aux pages (Login, Dashboard charts, Saisie absences, Détails) */
+
+/* --- Login Split Screen --- */
+.login-screen {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background-color: var(--bg-surface);
+}
+
+.login-hero {
+    background-color: #0F172A;
+    color: #F8FAFC;
+    padding: var(--sp-8);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-hero__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-3);
+    font-weight: 700;
+    font-size: var(--fs-md);
+    color: #FFFFFF;
+}
+
+.login-hero__logo {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-md);
+    background-color: var(--accent);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.login-hero__content {
+    max-width: 440px;
+}
+
+.login-hero__title {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    margin-bottom: var(--sp-4);
+}
+
+.login-hero__pitch {
+    font-size: var(--fs-md);
+    color: #94A3B8;
+    line-height: 1.6;
+    margin-bottom: var(--sp-6);
+}
+
+.login-bullets {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+}
+
+.login-bullets li {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    color: #E2E8F0;
+    font-size: var(--fs-base);
+}
+
+.login-bullets__icon {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-md);
+    background-color: rgba(79, 70, 229, 0.22);
+    color: #A5B4FC;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-hero__footer {
+    font-size: var(--fs-xs);
+    color: #64748B;
+}
+
+.login-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--sp-6);
+    background-color: var(--bg-app);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-8);
+    box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 991.98px) {
+    .login-screen {
+        grid-template-columns: 1fr;
+    }
+
+    .login-hero {
+        display: none;
+    }
+}
+
+/* --- Data Visualization Bars --- */
+.bar-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+}
+
+.bar-row {
+    display: grid;
+    grid-template-columns: minmax(110px, 160px) 1fr 48px;
+    align-items: center;
+    gap: var(--sp-3);
+    font-size: var(--fs-sm);
+}
+
+.bar-row__label {
+    color: var(--text-primary);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bar-track {
+    height: 8px;
+    background-color: var(--bg-subtle);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background-color: var(--accent);
+    border-radius: var(--radius-full);
+    transition: width 300ms ease;
+}
+
+.bar-fill--info {
+    background-color: var(--info);
+}
+
+.bar-fill--success {
+    background-color: var(--success);
+}
+
+.bar-row__value {
+    text-align: right;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+/* --- Detail Key-Value Grid --- */
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--sp-4);
+}
+
+.detail-item__label {
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+}
+
+.detail-item__value {
+    font-size: var(--fs-base);
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+/* --- Saisie des absences (Attendance Marking) --- */
+.student-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: var(--sp-3);
+}
+
+.student-card {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: 12px var(--sp-4);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+    cursor: pointer;
+    transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
+    user-select: none;
+}
+
+.student-card:hover {
+    border-color: var(--border-strong);
+    background-color: var(--bg-hover);
+}
+
+.student-card.is-checked {
+    border-color: var(--danger-border);
+    background-color: var(--danger-bg);
+}
+
+.student-card.is-locked {
+    opacity: 0.85;
+    cursor: default;
+}
+
+.student-card__avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    background-color: var(--bg-subtle);
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: var(--fs-xs);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.student-card.is-checked .student-card__avatar {
+    background-color: #FEE2E2;
+    color: var(--danger-text);
+}
+
+.student-card__meta {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.student-card__name {
+    font-weight: 600;
+    font-size: var(--fs-base);
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.student-card__number {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.student-card__toggle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.student-card__check {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--danger);
+    cursor: pointer;
+}
+
+/* Sticky Action Bar for Attendance Marking */
+.action-bar {
+    position: sticky;
+    bottom: var(--sp-4);
+    margin-top: var(--sp-5);
+    padding: var(--sp-3) var(--sp-5);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    z-index: 100;
+}
+
+.action-bar__count {
+    font-size: var(--fs-base);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.action-bar__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    flex-wrap: wrap;
+}
+
+/* Error Pages */
+.error-shell {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--sp-6);
+}
+
+.error-card {
+    max-width: 460px;
+    width: 100%;
+    text-align: center;
+    padding: var(--sp-8);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xs);
+}
+
+.error-card__code {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: var(--sp-3);
+    font-variant-numeric: tabular-nums;
+}

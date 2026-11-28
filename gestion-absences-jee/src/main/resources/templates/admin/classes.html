@@ -6,79 +6,93 @@
 <head>
     <meta charset="UTF-8"/>
     <title>Classes — Gestion des Absences</title>
-    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}"/>
 </head>
 <body>
 <section layout:fragment="content">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="page-title mb-0">Classes</h1>
-        <a class="btn btn-primary" th:href="@{/admin/classes/nouveau}">Nouvelle classe</a>
+    <div class="page-header">
+        <div class="page-header__titles">
+            <h1 class="page-title">Classes</h1>
+            <p class="page-subtitle">Structurez les promotions, filières et années universitaires.</p>
+        </div>
+        <div class="page-header__actions">
+            <a class="btn-app btn-app--primary" th:href="@{/admin/classes/nouveau}">
+                <i data-lucide="plus" aria-hidden="true"></i>
+                <span>Nouvelle classe</span>
+            </a>
+        </div>
     </div>
-    <div th:if="${message}" class="alert alert-success" role="alert" th:text="${message}"></div>
-    <div th:if="${erreur}" class="alert alert-danger" role="alert" th:text="${erreur}"></div>
 
-    <form class="toolbar row g-2 align-items-end" method="get" th:action="@{/admin/classes}">
-        <div class="col-md-6">
+    <div th:replace="~{fragments/alerts :: alerts}"></div>
+
+    <form class="filter-bar" method="get" th:action="@{/admin/classes}">
+        <div class="filter-field filter-field--search">
             <label for="search" class="form-label">Mot-clé</label>
-            <input type="text" class="form-control" id="search" name="search" th:value="${keyword}"
-                   placeholder="Nom, niveau, filière ou année universitaire"/>
+            <span class="input-icon">
+                <i data-lucide="search" aria-hidden="true"></i>
+                <input type="text" class="form-control" id="search" name="search" th:value="${keyword}"
+                       placeholder="Nom, niveau, filière ou année universitaire"/>
+            </span>
         </div>
-        <div class="col-auto">
-            <button type="submit" class="btn btn-primary">Rechercher</button>
-        </div>
-        <div class="col-auto">
-            <a class="btn btn-outline-secondary" th:href="@{/admin/classes}">Réinitialiser</a>
+        <div class="filter-actions">
+            <button type="submit" class="btn-app btn-app--primary">
+                <i data-lucide="filter" aria-hidden="true"></i>
+                <span>Filtrer</span>
+            </button>
+            <a class="btn-app btn-app--ghost" th:href="@{/admin/classes}">Réinitialiser</a>
         </div>
     </form>
 
-    <div class="table-responsive">
-        <table class="table table-striped table-hover">
-            <thead>
-            <tr>
-                <th>Nom</th>
-                <th>Niveau</th>
-                <th>Filière</th>
-                <th>Année universitaire</th>
-                <th>Actions</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr th:each="c : ${items}">
-                <td th:text="${c.nom}"></td>
-                <td th:text="${c.niveau}"></td>
-                <td th:text="${c.filiere}"></td>
-                <td th:text="${c.anneeUniversitaire}"></td>
-                <td>
-                    <div class="d-flex gap-1 align-items-center">
-                        <a class="btn btn-sm btn-outline-primary"
-                           th:href="@{/admin/classes/{id}/modifier(id=${c.id})}"
-                           title="Modifier" aria-label="Modifier">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                                 class="bi bi-pencil" viewBox="0 0 16 16" aria-hidden="true">
-                                <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325"/>
-                            </svg>
-                        </a>
-                        <form method="post" th:action="@{/admin/classes/{id}/supprimer(id=${c.id})}"
-                              onclick="return confirm('Confirmer la suppression ?')">
-                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Supprimer"
-                                    aria-label="Supprimer">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                                     class="bi bi-trash" viewBox="0 0 16 16" aria-hidden="true">
-                                    <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a1 1 0 0 0-1 0v6a1 1 0 0 0 2 0V6a1 1 0 0 0-1 0z"/>
-                                    <path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"/>
-                                </svg>
-                            </button>
-                        </form>
-                    </div>
-                </td>
-            </tr>
-            </tbody>
-        </table>
+    <div class="app-card">
+        <div class="app-card__header">Liste des classes</div>
+        <div class="app-card__body app-card__body--flush">
+            <div th:if="${items.isEmpty()}" class="empty-state">
+                <div class="empty-state__icon"><i data-lucide="building-2" aria-hidden="true"></i></div>
+                <p class="empty-state__title">Aucune classe trouvée</p>
+                <p class="empty-state__text">Aucune classe ne correspond aux critères de recherche.</p>
+            </div>
+            <div th:unless="${items.isEmpty()}" class="table-responsive">
+                <table class="table-app">
+                    <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Niveau</th>
+                        <th>Filière</th>
+                        <th>Année universitaire</th>
+                        <th class="cell-actions">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="c : ${items}">
+                        <td class="cell-primary" th:text="${c.nom}"></td>
+                        <td th:text="${c.niveau}"></td>
+                        <td th:text="${c.filiere}"></td>
+                        <td class="tabular cell-muted" th:text="${c.anneeUniversitaire}"></td>
+                        <td class="cell-actions">
+                            <div class="actions-group">
+                                <a class="btn-app btn-app--icon btn-app--sm btn-app--secondary"
+                                   th:href="@{/admin/classes/{id}/modifier(id=${c.id})}"
+                                   title="Modifier" aria-label="Modifier">
+                                    <i data-lucide="pencil" aria-hidden="true"></i>
+                                </a>
+                                <form method="post" th:action="@{/admin/classes/{id}/supprimer(id=${c.id})}"
+                                      data-confirm="Confirmer la suppression de cette classe ?">
+                                    <button type="submit" class="btn-app btn-app--icon btn-app--sm btn-app--danger-ghost"
+                                            title="Supprimer" aria-label="Supprimer">
+                                        <i data-lucide="trash-2" aria-hidden="true"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
 
-    <ul class="nav nav-pills mt-3">
-        <li class="nav-item me-2" th:each="p : ${pages}">
-            <a th:class="${p == page} ? 'btn btn-primary' : 'btn btn-outline-primary'"
+    <ul class="pagination-app" th:if="${pages.length > 1}">
+        <li th:each="p : ${pages}">
+            <a th:class="${p == page} ? 'page-btn is-active' : 'page-btn'"
                th:href="@{/admin/classes(page=${p}, search=${keyword})}"
                th:text="${p + 1}"></a>
         </li>

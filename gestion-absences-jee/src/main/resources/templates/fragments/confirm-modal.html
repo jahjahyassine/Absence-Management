@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<body>
+<div class="modal fade" id="confirmActionModal" tabindex="-1" aria-labelledby="confirmModalLabel"
+     aria-hidden="true" th:fragment="confirmModal">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="confirmModalLabel">Confirmation requise</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-0" data-confirm-message>Confirmer cette action ?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-app btn-app--secondary btn-app--sm" data-bs-dismiss="modal">Annuler</button>
+                <button type="button" class="btn-app btn-app--danger btn-app--sm" data-confirm-accept>Confirmer</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

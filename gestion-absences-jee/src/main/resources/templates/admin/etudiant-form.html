@@ -12,23 +12,17 @@
     <div class="page-header">
         <div class="page-header__titles">
             <h1 class="page-title" th:text="${id != null} ? 'Modification d’un étudiant' : 'Nouvel étudiant'">Nouvel étudiant</h1>
-            <p class="page-subtitle">Renseignez les informations puis enregistrez le dossier.</p>
+            <p class="page-subtitle">Renseignez les informations administratives et académiques de l'étudiant.</p>
         </div>
         <div class="page-header__actions">
-            <a class="btn-app btn-app--ghost" th:href="@{/admin/etudiants}">
-                <i class="bi bi-arrow-left" aria-hidden="true"></i> Retour à la liste
+            <a class="btn-app btn-app--secondary" th:href="@{/admin/etudiants}">
+                <i data-lucide="arrow-left" aria-hidden="true"></i>
+                <span>Retour à la liste</span>
             </a>
         </div>
     </div>
 
-    <div th:if="${message}" class="flash flash--success" role="alert">
-        <i class="bi bi-check-circle flash__icon" aria-hidden="true"></i>
-        <span class="flash__text" th:text="${message}"></span>
-    </div>
-    <div th:if="${erreur}" class="flash flash--error" role="alert">
-        <i class="bi bi-x-circle flash__icon" aria-hidden="true"></i>
-        <span class="flash__text" th:text="${erreur}"></span>
-    </div>
+    <div th:replace="~{fragments/alerts :: alerts}"></div>
 
     <form method="post"
           th:action="${id != null} ? @{/admin/etudiants/{id}/modifier(id=${id})} : @{/admin/etudiants/nouveau}"
@@ -37,25 +31,25 @@
             <div class="app-card__header">Informations de l'étudiant</div>
             <div class="app-card__body">
                 <div class="form-grid">
-                    <div class="form-field">
+                    <div>
                         <label for="nom" class="form-label">Nom <span class="required" aria-hidden="true">*</span></label>
                         <input type="text" class="form-control" id="nom" th:field="*{nom}" maxlength="100"
                                required="required" th:classappend="${#fields.hasErrors('nom')} ? ' is-invalid' : ''"/>
                         <span class="field-error" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}"></span>
                     </div>
-                    <div class="form-field">
+                    <div>
                         <label for="prenom" class="form-label">Prénom <span class="required" aria-hidden="true">*</span></label>
                         <input type="text" class="form-control" id="prenom" th:field="*{prenom}" maxlength="100"
                                required="required" th:classappend="${#fields.hasErrors('prenom')} ? ' is-invalid' : ''"/>
                         <span class="field-error" th:if="${#fields.hasErrors('prenom')}" th:errors="*{prenom}"></span>
                     </div>
-                    <div class="form-field">
+                    <div>
                         <label for="email" class="form-label">Adresse e-mail <span class="required" aria-hidden="true">*</span></label>
                         <input type="email" class="form-control" id="email" th:field="*{email}" maxlength="150"
                                required="required" th:classappend="${#fields.hasErrors('email')} ? ' is-invalid' : ''"/>
                         <span class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
                     </div>
-                    <div class="form-field">
+                    <div>
                         <label for="numeroInscription" class="form-label">Numéro d'inscription <span class="required" aria-hidden="true">*</span></label>
                         <input type="text" class="form-control" id="numeroInscription" th:field="*{numeroInscription}"
                                maxlength="50" required="required"
@@ -63,7 +57,7 @@
                         <span class="field-error" th:if="${#fields.hasErrors('numeroInscription')}"
                               th:errors="*{numeroInscription}"></span>
                     </div>
-                    <div class="form-field">
+                    <div>
                         <label for="dateInscription" class="form-label">Date d'inscription <span class="required" aria-hidden="true">*</span></label>
                         <input type="date" class="form-control" id="dateInscription" th:field="*{dateInscription}"
                                required="required"
@@ -71,7 +65,7 @@
                         <span class="field-error" th:if="${#fields.hasErrors('dateInscription')}"
                               th:errors="*{dateInscription}"></span>
                     </div>
-                    <div class="form-field">
+                    <div>
                         <label for="classeId" class="form-label">Classe <span class="required" aria-hidden="true">*</span></label>
                         <select class="form-select" id="classeId" th:field="*{classeId}" required="required"
                                 th:classappend="${#fields.hasErrors('classeId')} ? ' is-invalid' : ''">
@@ -81,13 +75,14 @@
                         <span class="field-error" th:if="${#fields.hasErrors('classeId')}" th:errors="*{classeId}"></span>
                     </div>
                 </div>
+                <div class="form-actions">
+                    <a class="btn-app btn-app--ghost" th:href="@{/admin/etudiants}">Annuler</a>
+                    <button type="submit" class="btn-app btn-app--primary">
+                        <i data-lucide="save" aria-hidden="true"></i>
+                        <span>Enregistrer</span>
+                    </button>
+                </div>
             </div>
-        </div>
-        <div class="form-actions">
-            <a class="btn-app btn-app--ghost" th:href="@{/admin/etudiants}">Annuler</a>
-            <button type="submit" class="btn-app btn-app--primary">
-                <i class="bi bi-check2-circle" aria-hidden="true"></i> Enregistrer
-            </button>
         </div>
     </form>
 </section>

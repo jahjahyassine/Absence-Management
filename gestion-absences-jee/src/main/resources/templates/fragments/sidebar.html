@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="fr">
+<body>
+<aside class="app-sidebar offcanvas offcanvas-start" th:fragment="sidebar" id="appSidebar"
+       tabindex="-1" aria-labelledby="sidebarLabel" sec:authorize="isAuthenticated()">
+    <div class="sidebar__header">
+        <a class="sidebar__brand" th:href="@{/}" data-nav-link>
+            <span class="sidebar__logo" aria-hidden="true">E</span>
+            <span>
+                <span id="sidebarLabel">ENSAM</span>
+                <span class="sidebar__subtitle">Gestion des Absences</span>
+            </span>
+        </a>
+    </div>
+
+    <nav class="sidebar__body" aria-label="Navigation principale">
+        <th:block sec:authorize="hasRole('ADMIN')">
+            <p class="sidebar__section-label">Pilotage</p>
+            <ul class="sidebar__nav">
+                <li>
+                    <a class="nav-item-link" data-nav-link th:href="@{/admin/dashboard}">
+                        <i data-lucide="layout-dashboard" aria-hidden="true"></i>
+                        <span>Tableau de bord</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="nav-item-link" data-nav-link th:href="@{/admin/absences}">
+                        <i data-lucide="calendar-x-2" aria-hidden="true"></i>
+                        <span>Absences</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="nav-item-link" data-nav-link th:href="@{/admin/justificatifs}">
+                        <i data-lucide="file-check-2" aria-hidden="true"></i>
+                        <span>Justificatifs</span>
+                    </a>
+                </li>
+            </ul>
+
+            <p class="sidebar__section-label">Utilisateurs</p>
+            <ul class="sidebar__nav">
+                <li>
+                    <a class="nav-item-link" data-nav-link th:href="@{/admin/etudiants}">
+                        <i data-lucide="graduation-cap" aria-hidden="true"></i>
+                        <span>Étudiants</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="nav-item-link" data-nav-link th:href="@{/admin/enseignants}">
+                        <i data-lucide="user-check" aria-hidden="true"></i>
+                        <span>Enseignants</span>
+                    </a>
+                </li>
+            </ul>
+
+            <p class="sidebar__section-label">Scolarité</p>
+            <ul class="sidebar__nav">
+                <li>
+                    <a class="nav-item-link" data-nav-link th:href="@{/admin/classes}">
+                        <i data-lucide="building-2" aria-hidden="true"></i>
+                        <span>Classes</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="nav-item-link" data-nav-link th:href="@{/admin/matieres}">
+                        <i data-lucide="book-open" aria-hidden="true"></i>
+                        <span>Matières</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="nav-item-link" data-nav-link th:href="@{/admin/affectations}">
+                        <i data-lucide="git-branch" aria-hidden="true"></i>
+                        <span>Affectations</span>
+                    </a>
+                </li>
+            </ul>
+        </th:block>
+
+        <th:block sec:authorize="hasRole('ENSEIGNANT')">
+            <p class="sidebar__section-label">Enseignement</p>
+            <ul class="sidebar__nav">
+                <li>
+                    <a class="nav-item-link" data-nav-link th:href="@{/enseignant/seances}">
+                        <i data-lucide="calendar-days" aria-hidden="true"></i>
+                        <span>Séances</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="nav-item-link" data-nav-link th:href="@{/enseignant/absences}">
+                        <i data-lucide="clipboard-list" aria-hidden="true"></i>
+                        <span>Absences</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="nav-item-link" data-nav-link th:href="@{/enseignant/statistiques}">
+                        <i data-lucide="bar-chart-3" aria-hidden="true"></i>
+                        <span>Statistiques</span>
+                    </a>
+                </li>
+            </ul>
+        </th:block>
+
+        <th:block sec:authorize="hasRole('ETUDIANT')">
+            <p class="sidebar__section-label">Mon espace</p>
+            <ul class="sidebar__nav">
+                <li>
+                    <a class="nav-item-link" data-nav-link th:href="@{/etudiant/mes-absences}">
+                        <i data-lucide="calendar-clock" aria-hidden="true"></i>
+                        <span>Mes absences</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="nav-item-link" data-nav-link th:href="@{/etudiant/justificatifs}">
+                        <i data-lucide="file-up" aria-hidden="true"></i>
+                        <span>Mes justificatifs</span>
+                    </a>
+                </li>
+            </ul>
+        </th:block>
+    </nav>
+
+    <div class="sidebar__footer">
+        <div class="sidebar__user">
+            <span class="user-avatar"
+                  th:text="${#strings.substring(#authentication.name, 0, 2).toUpperCase()}">US</span>
+            <div class="sidebar__user-info">
+                <div class="sidebar__user-email" th:text="${#authentication.name}">utilisateur@ensam.ma</div>
+                <div class="sidebar__user-role" sec:authorize="hasRole('ADMIN')">Administrateur</div>
+                <div class="sidebar__user-role" sec:authorize="hasRole('ENSEIGNANT')">Enseignant</div>
+                <div class="sidebar__user-role" sec:authorize="hasRole('ETUDIANT')">Étudiant</div>
+            </div>
+        </div>
+        <form method="post" th:action="@{/logout}">
+            <button type="submit" class="btn-app btn-app--secondary btn-app--sm w-100">
+                <i data-lucide="log-out" aria-hidden="true"></i>
+                <span>Déconnexion</span>
+            </button>
+        </form>
+    </div>
+</aside>
+</body>
+</html>

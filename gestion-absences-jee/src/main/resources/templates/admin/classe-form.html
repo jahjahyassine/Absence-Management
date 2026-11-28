@@ -6,48 +6,65 @@
 <head>
     <meta charset="UTF-8"/>
     <title>Classe — Gestion des Absences</title>
-    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}"/>
 </head>
 <body>
 <section layout:fragment="content">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="page-title mb-0"
-            th:text="${form.id != null} ? 'Modification d’une classe' : 'Nouvelle classe'">Nouvelle classe</h1>
-        <a class="btn btn-outline-secondary" th:href="@{/admin/classes}">Retour à la liste</a>
+    <div class="page-header">
+        <div class="page-header__titles">
+            <h1 class="page-title" th:text="${form.id != null} ? 'Modification d’une classe' : 'Nouvelle classe'">Nouvelle classe</h1>
+            <p class="page-subtitle">Définissez le nom, la filière et l'année universitaire.</p>
+        </div>
+        <div class="page-header__actions">
+            <a class="btn-app btn-app--secondary" th:href="@{/admin/classes}">
+                <i data-lucide="arrow-left" aria-hidden="true"></i>
+                <span>Retour à la liste</span>
+            </a>
+        </div>
     </div>
-    <div th:if="${message}" class="alert alert-success" role="alert" th:text="${message}"></div>
-    <div th:if="${erreur}" class="alert alert-danger" role="alert" th:text="${erreur}"></div>
+
+    <div th:replace="~{fragments/alerts :: alerts}"></div>
 
     <form method="post"
           th:action="${form.id} != null ? @{/admin/classes/{id}/modifier(id=${form.id})} : @{/admin/classes/nouveau}"
           th:object="${form}">
-        <div class="row g-3">
-            <div class="col-md-6">
-                <label for="nom" class="form-label">Nom de la classe</label>
-                <input type="text" class="form-control" id="nom" th:field="*{nom}" maxlength="100"
-                       required="required"/>
-                <span class="text-danger d-block small" th:errors="*{nom}"></span>
+        <div class="app-card">
+            <div class="app-card__header">Informations de la classe</div>
+            <div class="app-card__body">
+                <div class="form-grid">
+                    <div>
+                        <label for="nom" class="form-label">Nom de la classe <span class="required" aria-hidden="true">*</span></label>
+                        <input type="text" class="form-control" id="nom" th:field="*{nom}" maxlength="100"
+                               required="required" th:classappend="${#fields.hasErrors('nom')} ? ' is-invalid' : ''"/>
+                        <span class="field-error" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}"></span>
+                    </div>
+                    <div>
+                        <label for="niveau" class="form-label">Niveau</label>
+                        <input type="text" class="form-control" id="niveau" th:field="*{niveau}" maxlength="50"
+                               th:classappend="${#fields.hasErrors('niveau')} ? ' is-invalid' : ''"/>
+                        <span class="field-error" th:if="${#fields.hasErrors('niveau')}" th:errors="*{niveau}"></span>
+                    </div>
+                    <div>
+                        <label for="filiere" class="form-label">Filière</label>
+                        <input type="text" class="form-control" id="filiere" th:field="*{filiere}" maxlength="100"
+                               th:classappend="${#fields.hasErrors('filiere')} ? ' is-invalid' : ''"/>
+                        <span class="field-error" th:if="${#fields.hasErrors('filiere')}" th:errors="*{filiere}"></span>
+                    </div>
+                    <div>
+                        <label for="anneeUniversitaire" class="form-label">Année universitaire <span class="required" aria-hidden="true">*</span></label>
+                        <input type="text" class="form-control" id="anneeUniversitaire" th:field="*{anneeUniversitaire}"
+                               maxlength="20" placeholder="2026-2027" required="required"
+                               th:classappend="${#fields.hasErrors('anneeUniversitaire')} ? ' is-invalid' : ''"/>
+                        <span class="field-error" th:if="${#fields.hasErrors('anneeUniversitaire')}" th:errors="*{anneeUniversitaire}"></span>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <a class="btn-app btn-app--ghost" th:href="@{/admin/classes}">Annuler</a>
+                    <button type="submit" class="btn-app btn-app--primary">
+                        <i data-lucide="save" aria-hidden="true"></i>
+                        <span>Enregistrer</span>
+                    </button>
+                </div>
             </div>
-            <div class="col-md-6">
-                <label for="niveau" class="form-label">Niveau</label>
-                <input type="text" class="form-control" id="niveau" th:field="*{niveau}" maxlength="50"/>
-                <span class="text-danger d-block small" th:errors="*{niveau}"></span>
-            </div>
-            <div class="col-md-6">
-                <label for="filiere" class="form-label">Filière</label>
-                <input type="text" class="form-control" id="filiere" th:field="*{filiere}" maxlength="100"/>
-                <span class="text-danger d-block small" th:errors="*{filiere}"></span>
-            </div>
-            <div class="col-md-6">
-                <label for="anneeUniversitaire" class="form-label">Année universitaire</label>
-                <input type="text" class="form-control" id="anneeUniversitaire" th:field="*{anneeUniversitaire}"
-                       maxlength="20" placeholder="2025-2026" required="required"/>
-                <span class="text-danger d-block small" th:errors="*{anneeUniversitaire}"></span>
-            </div>
-        </div>
-        <div class="mt-4 d-flex gap-2">
-            <button type="submit" class="btn btn-primary">Enregistrer</button>
-            <a class="btn btn-outline-secondary" th:href="@{/admin/classes}">Annuler</a>
         </div>
     </form>
 </section>

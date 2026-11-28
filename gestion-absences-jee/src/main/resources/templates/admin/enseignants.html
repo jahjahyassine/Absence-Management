@@ -6,81 +6,103 @@
 <head>
     <meta charset="UTF-8"/>
     <title>Enseignants — Gestion des Absences</title>
-    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}"/>
 </head>
 <body>
 <section layout:fragment="content">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="page-title mb-0">Enseignants</h1>
-        <a class="btn btn-primary" th:href="@{/admin/enseignants/nouveau}">Nouvel enseignant</a>
+    <div class="page-header">
+        <div class="page-header__titles">
+            <h1 class="page-title">Enseignants</h1>
+            <p class="page-subtitle">Gérez le corps enseignant et l'activation des comptes.</p>
+        </div>
+        <div class="page-header__actions">
+            <a class="btn-app btn-app--primary" th:href="@{/admin/enseignants/nouveau}">
+                <i data-lucide="plus" aria-hidden="true"></i>
+                <span>Nouvel enseignant</span>
+            </a>
+        </div>
     </div>
-    <div th:if="${message}" class="alert alert-success" role="alert" th:text="${message}"></div>
-    <div th:if="${erreur}" class="alert alert-danger" role="alert" th:text="${erreur}"></div>
 
-    <form class="toolbar row g-2 align-items-end" method="get" th:action="@{/admin/enseignants}">
-        <div class="col-md-6">
+    <div th:replace="~{fragments/alerts :: alerts}"></div>
+
+    <form class="filter-bar" method="get" th:action="@{/admin/enseignants}">
+        <div class="filter-field filter-field--search">
             <label for="search" class="form-label">Mot-clé</label>
-            <input type="text" class="form-control" id="search" name="search" th:value="${keyword}"
-                   placeholder="Nom, prénom, matricule ou spécialité"/>
+            <span class="input-icon">
+                <i data-lucide="search" aria-hidden="true"></i>
+                <input type="text" class="form-control" id="search" name="search" th:value="${keyword}"
+                       placeholder="Nom, prénom, matricule ou spécialité"/>
+            </span>
         </div>
-        <div class="col-auto">
-            <button type="submit" class="btn btn-primary">Rechercher</button>
-        </div>
-        <div class="col-auto">
-            <a class="btn btn-outline-secondary" th:href="@{/admin/enseignants}">Réinitialiser</a>
+        <div class="filter-actions">
+            <button type="submit" class="btn-app btn-app--primary">
+                <i data-lucide="filter" aria-hidden="true"></i>
+                <span>Filtrer</span>
+            </button>
+            <a class="btn-app btn-app--ghost" th:href="@{/admin/enseignants}">Réinitialiser</a>
         </div>
     </form>
 
-    <div class="table-responsive">
-        <table class="table table-striped table-hover">
-            <thead>
-            <tr>
-                <th>Matricule</th>
-                <th>Nom</th>
-                <th>Prénom</th>
-                <th>E-mail</th>
-                <th>Spécialité</th>
-                <th>Compte</th>
-                <th>Actions</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr th:each="e : ${items}">
-                <td th:text="${e.matricule}"></td>
-                <td th:text="${e.utilisateur.nom}"></td>
-                <td th:text="${e.utilisateur.prenom}"></td>
-                <td th:text="${e.utilisateur.email}"></td>
-                <td th:text="${e.specialite}"></td>
-                <td>
-                    <span class="badge bg-success"
-                          th:if="${e.utilisateur != null and e.utilisateur.actif}">Actif</span>
-                    <span class="badge bg-secondary"
-                          th:if="${e.utilisateur == null or !e.utilisateur.actif}">Inactif</span>
-                </td>
-                <td>
-                    <div class="d-flex gap-1 align-items-center">
-                        <a class="btn btn-sm btn-outline-primary"
-                           th:href="@{/admin/enseignants/{id}/modifier(id=${e.id})}"
-                           title="Modifier" aria-label="Modifier">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                                 class="bi bi-pencil" viewBox="0 0 16 16" aria-hidden="true">
-                                <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325"/>
-                            </svg>
-                        </a>
-                        <form method="post" th:action="@{/admin/enseignants/{id}/actif(id=${e.id})}">
-                            <button type="submit" class="btn btn-sm btn-outline-secondary"
-                                    th:text="${e.utilisateur != null and e.utilisateur.actif} ? 'Désactiver' : 'Activer'"></button>
-                        </form>
-                    </div>
-                </td>
-            </tr>
-            </tbody>
-        </table>
+    <div class="app-card">
+        <div class="app-card__header">Liste des enseignants</div>
+        <div class="app-card__body app-card__body--flush">
+            <div th:if="${items.isEmpty()}" class="empty-state">
+                <div class="empty-state__icon"><i data-lucide="user-check" aria-hidden="true"></i></div>
+                <p class="empty-state__title">Aucun enseignant trouvé</p>
+                <p class="empty-state__text">Aucun enseignant ne correspond aux critères de recherche.</p>
+            </div>
+            <div th:unless="${items.isEmpty()}" class="table-responsive">
+                <table class="table-app">
+                    <thead>
+                    <tr>
+                        <th>Matricule</th>
+                        <th>Nom complet</th>
+                        <th>E-mail</th>
+                        <th>Spécialité</th>
+                        <th>Compte</th>
+                        <th class="cell-actions">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="e : ${items}">
+                        <td class="tabular cell-muted" th:text="${e.matricule}"></td>
+                        <td class="cell-primary" th:text="${e.utilisateur.nom + ' ' + e.utilisateur.prenom}"></td>
+                        <td class="cell-muted" th:text="${e.utilisateur.email}"></td>
+                        <td th:text="${e.specialite}"></td>
+                        <td>
+                            <span class="status-badge status-badge--success"
+                                  th:if="${e.utilisateur != null and e.utilisateur.actif}">Actif</span>
+                            <span class="status-badge status-badge--neutral"
+                                  th:if="${e.utilisateur == null or !e.utilisateur.actif}">Inactif</span>
+                        </td>
+                        <td class="cell-actions">
+                            <div class="actions-group">
+                                <a class="btn-app btn-app--icon btn-app--sm btn-app--secondary"
+                                   th:href="@{/admin/enseignants/{id}/modifier(id=${e.id})}"
+                                   title="Modifier" aria-label="Modifier">
+                                    <i data-lucide="pencil" aria-hidden="true"></i>
+                                </a>
+                                <form method="post" th:action="@{/admin/enseignants/{id}/actif(id=${e.id})}">
+                                    <button type="submit" class="btn-app btn-app--sm btn-app--ghost"
+                                            title="Activer ou désactiver le compte">
+                                        <i data-lucide="user-x" aria-hidden="true"
+                                           th:if="${e.utilisateur != null and e.utilisateur.actif}"></i>
+                                        <i data-lucide="user-check" aria-hidden="true"
+                                           th:unless="${e.utilisateur != null and e.utilisateur.actif}"></i>
+                                        <span th:text="${e.utilisateur != null and e.utilisateur.actif} ? 'Désactiver' : 'Activer'"></span>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
 
-    <ul class="nav nav-pills mt-3">
-        <li class="nav-item me-2" th:each="p : ${pages}">
-            <a th:class="${p == page} ? 'btn btn-primary' : 'btn btn-outline-primary'"
+    <ul class="pagination-app" th:if="${pages.length > 1}">
+        <li th:each="p : ${pages}">
+            <a th:class="${p == page} ? 'page-btn is-active' : 'page-btn'"
                th:href="@{/admin/enseignants(page=${p}, search=${keyword})}"
                th:text="${p + 1}"></a>
         </li>

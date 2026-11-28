@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="fr">
+<body>
+<footer class="app-footer" th:fragment="footer" sec:authorize="isAuthenticated()">
+    <span>ENSAM Casablanca · Plateforme de Gestion des Absences</span>
+    <span>&copy; 2026</span>
+</footer>
+</body>
+</html>
