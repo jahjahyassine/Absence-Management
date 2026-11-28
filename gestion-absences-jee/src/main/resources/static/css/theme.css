@@ -1,0 +1,115 @@
+/* theme.css — jetons de design et correspondance Bootstrap 5.3 (DESIGN_BRIEF §2) */
+
+/* 1. Jetons de couleur, typographie, espacement et profondeur */
+:root {
+    --c-navy: #1E3A5F;
+    --c-teal: #2A9D8F;
+    --c-orange: #E9A23B;
+    --c-bg: #F4F7FA;
+    --c-surface: #FFFFFF;
+    --c-border: #E3E8EF;
+    --c-text: #1B2A3B;
+    --c-muted: #6B7A8C;
+    --c-success: #2E9E6B;
+    --c-danger: #D64545;
+    --c-info: #3B82C4;
+
+    /* Variantes sombres pour le texte sur fond clair (contraste lisible). */
+    --c-teal-text: #17796E;
+    --c-teal-light: #5FD0C0;
+    --c-success-text: #1E6E4A;
+    --c-danger-text: #A32F2F;
+    --c-warning-text: #8A5A13;
+    --c-info-text: #235C8F;
+    --c-neutral-text: #566579;
+    --c-navy-dark: #163052;
+    --c-table-head: #F8FAFC;
+
+    /* Inter est chargé par la mise en page ; la pile locale suffit hors ligne. */
+    --font-sans: Inter, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --fs-base: 15px;
+    --lh-base: 1.55;
+
+    --sp-1: 4px;
+    --sp-2: 8px;
+    --sp-3: 12px;
+    --sp-4: 16px;
+    --sp-5: 24px;
+    --sp-6: 32px;
+
+    --radius-card: 12px;
+    --radius-control: 8px;
+    --radius-pill: 999px;
+    --shadow-soft: 0 1px 2px rgba(16, 24, 40, .06), 0 4px 12px rgba(16, 24, 40, .06);
+
+    /* 2. Renvoi des jetons sur les variables Bootstrap (chargées avant ce fichier) */
+    --bs-primary: var(--c-navy);
+    --bs-primary-rgb: 30, 58, 95;
+    --bs-secondary: var(--c-teal-text);
+    --bs-secondary-rgb: 23, 121, 110;
+    --bs-success: var(--c-success);
+    --bs-success-rgb: 46, 158, 107;
+    --bs-danger: var(--c-danger);
+    --bs-danger-rgb: 214, 69, 69;
+    --bs-warning: var(--c-orange);
+    --bs-warning-rgb: 233, 162, 59;
+    --bs-info: var(--c-info);
+    --bs-info-rgb: 59, 130, 196;
+
+    --bs-body-bg: var(--c-bg);
+    --bs-body-bg-rgb: 244, 247, 250;
+    --bs-body-color: var(--c-text);
+    --bs-body-color-rgb: 27, 42, 59;
+    --bs-border-color: var(--c-border);
+    --bs-heading-color: var(--c-navy);
+    --bs-link-color: var(--c-teal-text);
+    --bs-link-hover-color: var(--c-navy);
+
+    --bs-body-font-family: var(--font-sans);
+    --bs-body-font-size: var(--fs-base);
+    --bs-body-line-height: var(--lh-base);
+    --bs-border-radius: var(--radius-control);
+    --bs-border-radius-sm: 6px;
+    --bs-border-radius-lg: var(--radius-card);
+    --bs-btn-border-radius: var(--radius-control);
+}
+
+/* 3. Base typographique */
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--c-bg);
+    color: var(--c-text);
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    line-height: var(--lh-base);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--c-navy);
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+a {
+    color: var(--c-teal-text);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+
+a:hover {
+    color: var(--c-navy);
+}
+
+:focus-visible {
+    outline: 2px solid var(--c-teal);
+    outline-offset: 2px;
+}
+
+.tabular {
+    font-variant-numeric: tabular-nums;
+}

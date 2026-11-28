@@ -1,50 +1,11 @@
-/* Gestion des Absences — styles personnalisés (complément Bootstrap, sans build) */
+/* style.css — compatibilité avec les anciennes pages en attendant leur relookage.
+   Les couleurs et les composants sont désormais définis dans theme.css et components.css :
+   .page-title, .app-card et .form-label y ont leur version définitive. */
 
-body {
-    background-color: #f4f6f9;
-}
-
-.page-wrapper {
-    max-width: 1140px;
-    margin: 0 auto;
-    padding: 1.5rem 1rem;
-}
-
-.app-card {
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10);
-}
-
-.app-navbar .navbar-brand {
-    font-weight: 600;
-}
-
-.card-body {
-    padding: 1.75rem 1.5rem;
-}
-
-.page-title {
-    margin-bottom: 1.25rem;
-    font-size: 1.5rem;
-    font-weight: 600;
-}
-
-.toolbar {
-    margin-bottom: 1.25rem;
-}
-
-.table thead th {
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-.table td {
-    vertical-align: middle;
-}
-
-.form-label {
-    font-weight: 500;
-}
-
-.card-footer {
-    font-size: 0.9rem;
-}
+.page-wrapper { max-width: 1200px; margin: 0 auto; padding: 24px; }
+.app-navbar .navbar-brand { font-weight: 600; }
+.card-body { padding: 24px; }
+.toolbar { margin-bottom: 24px; }
+.table thead th { font-weight: 600; white-space: nowrap; }
+.table td { vertical-align: middle; }
+.card-footer { color: var(--c-muted); font-size: 13px; }
