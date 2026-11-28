@@ -3,67 +3,95 @@
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       lang="fr">
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark app-navbar" th:fragment="navbar">
-    <div class="container-fluid">
-        <a class="navbar-brand" th:href="@{/}">Gestion des Absences</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
-                aria-controls="menuPrincipal" aria-expanded="false" aria-label="Afficher le menu">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="menuPrincipal">
-            <ul class="navbar-nav me-auto">
-                <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-                    <a class="nav-link" th:href="@{/admin/dashboard}">Tableau de bord</a>
-                </li>
-                <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-                    <a class="nav-link" th:href="@{/admin/etudiants}">Étudiants</a>
-                </li>
-                <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-                    <a class="nav-link" th:href="@{/admin/enseignants}">Enseignants</a>
-                </li>
-                <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-                    <a class="nav-link" th:href="@{/admin/classes}">Classes</a>
-                </li>
-                <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-                    <a class="nav-link" th:href="@{/admin/matieres}">Matières</a>
-                </li>
-                <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-                    <a class="nav-link" th:href="@{/admin/affectations}">Affectations</a>
-                </li>
-                <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-                    <a class="nav-link" th:href="@{/admin/justificatifs}">Justificatifs</a>
-                </li>
-                <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-                    <a class="nav-link" th:href="@{/admin/absences}">Absences</a>
-                </li>
-                <li class="nav-item" sec:authorize="hasRole('ENSEIGNANT')">
-                    <a class="nav-link" th:href="@{/enseignant/seances}">Séances</a>
-                </li>
-                <li class="nav-item" sec:authorize="hasRole('ENSEIGNANT')">
-                    <a class="nav-link" th:href="@{/enseignant/absences}">Absences</a>
-                </li>
-                <li class="nav-item" sec:authorize="hasRole('ENSEIGNANT')">
-                    <a class="nav-link" th:href="@{/enseignant/statistiques}">Statistiques</a>
-                </li>
-                <li class="nav-item" sec:authorize="hasRole('ETUDIANT')">
-                    <a class="nav-link" th:href="@{/etudiant/mes-absences}">Mes absences</a>
-                </li>
-                <li class="nav-item" sec:authorize="hasRole('ETUDIANT')">
-                    <a class="nav-link" th:href="@{/etudiant/justificatifs}">Mes justificatifs</a>
-                </li>
-            </ul>
-            <ul class="navbar-nav">
-                <li class="nav-item" sec:authorize="isAnonymous()">
-                    <a class="nav-link" th:href="@{/login}">Connexion</a>
-                </li>
-                <li class="nav-item" sec:authorize="isAuthenticated()">
-                    <form class="d-flex align-items-center" method="post" th:action="@{/logout}">
-                        <button class="btn btn-primary btn-sm ms-lg-2 my-1" type="submit">Déconnexion</button>
-                    </form>
-                </li>
-            </ul>
-        </div>
+<aside class="sidebar offcanvas offcanvas-start" th:fragment="navbar" id="appSidebar"
+       tabindex="-1" aria-labelledby="sidebarLabel" sec:authorize="isAuthenticated()">
+    <a class="sidebar__brand navbar-brand" th:href="@{/}" data-nav-link>
+        <span class="sidebar__mark" aria-hidden="true">A</span>
+        <span class="sidebar__brand-text" id="sidebarLabel">ENSAM · Absences</span>
+    </a>
+
+    <p class="sidebar__role" sec:authorize="hasRole('ADMIN')">Administrateur</p>
+    <p class="sidebar__role" sec:authorize="hasRole('ENSEIGNANT')">Enseignant</p>
+    <p class="sidebar__role" sec:authorize="hasRole('ETUDIANT')">Étudiant</p>
+
+    <ul class="sidebar__nav">
+        <li sec:authorize="hasRole('ADMIN')">
+            <a class="nav-app" data-nav-link th:href="@{/admin/dashboard}">
+                <i class="bi bi-grid-1x2" aria-hidden="true"></i><span>Tableau de bord</span>
+            </a>
+        </li>
+        <li sec:authorize="hasRole('ADMIN')">
+            <a class="nav-app" data-nav-link th:href="@{/admin/etudiants}">
+                <i class="bi bi-people" aria-hidden="true"></i><span>Étudiants</span>
+            </a>
+        </li>
+        <li sec:authorize="hasRole('ADMIN')">
+            <a class="nav-app" data-nav-link th:href="@{/admin/enseignants}">
+                <i class="bi bi-person-badge" aria-hidden="true"></i><span>Enseignants</span>
+            </a>
+        </li>
+        <li sec:authorize="hasRole('ADMIN')">
+            <a class="nav-app" data-nav-link th:href="@{/admin/classes}">
+                <i class="bi bi-mortarboard" aria-hidden="true"></i><span>Classes</span>
+            </a>
+        </li>
+        <li sec:authorize="hasRole('ADMIN')">
+            <a class="nav-app" data-nav-link th:href="@{/admin/matieres}">
+                <i class="bi bi-book" aria-hidden="true"></i><span>Matières</span>
+            </a>
+        </li>
+        <li sec:authorize="hasRole('ADMIN')">
+            <a class="nav-app" data-nav-link th:href="@{/admin/affectations}">
+                <i class="bi bi-diagram-3" aria-hidden="true"></i><span>Affectations</span>
+            </a>
+        </li>
+        <li sec:authorize="hasRole('ADMIN')">
+            <a class="nav-app" data-nav-link th:href="@{/admin/justificatifs}">
+                <i class="bi bi-file-earmark-check" aria-hidden="true"></i><span>Justificatifs</span>
+            </a>
+        </li>
+        <li sec:authorize="hasRole('ADMIN')">
+            <a class="nav-app" data-nav-link th:href="@{/admin/absences}">
+                <i class="bi bi-calendar-check" aria-hidden="true"></i><span>Absences</span>
+            </a>
+        </li>
+        <li sec:authorize="hasRole('ENSEIGNANT')">
+            <a class="nav-app" data-nav-link th:href="@{/enseignant/seances}">
+                <i class="bi bi-calendar-check" aria-hidden="true"></i><span>Séances</span>
+            </a>
+        </li>
+        <li sec:authorize="hasRole('ENSEIGNANT')">
+            <a class="nav-app" data-nav-link th:href="@{/enseignant/absences}">
+                <i class="bi bi-clipboard-check" aria-hidden="true"></i><span>Absences</span>
+            </a>
+        </li>
+        <li sec:authorize="hasRole('ENSEIGNANT')">
+            <a class="nav-app" data-nav-link th:href="@{/enseignant/statistiques}">
+                <i class="bi bi-bar-chart" aria-hidden="true"></i><span>Statistiques</span>
+            </a>
+        </li>
+        <li sec:authorize="hasRole('ETUDIANT')">
+            <a class="nav-app" data-nav-link th:href="@{/etudiant/mes-absences}">
+                <i class="bi bi-list-check" aria-hidden="true"></i><span>Mes absences</span>
+            </a>
+        </li>
+        <li sec:authorize="hasRole('ETUDIANT')">
+            <a class="nav-app" data-nav-link th:href="@{/etudiant/justificatifs}">
+                <i class="bi bi-file-earmark-arrow-up" aria-hidden="true"></i><span>Mes justificatifs</span>
+            </a>
+        </li>
+    </ul>
+
+    <div class="sidebar__footer">
+        <a class="nav-app" data-nav-link th:href="@{/login}" sec:authorize="isAnonymous()">
+            <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i><span>Connexion</span>
+        </a>
+        <form method="post" th:action="@{/logout}" sec:authorize="isAuthenticated()">
+            <button type="submit" class="btn-app btn-app--secondary btn-app--sm w-100">
+                <i class="bi bi-box-arrow-right" aria-hidden="true"></i><span>Déconnexion</span>
+            </button>
+        </form>
     </div>
-</nav>
+</aside>
 </body>
 </html>

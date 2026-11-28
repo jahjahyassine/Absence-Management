@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="fr">
 <body>
-<footer class="card-footer text-center py-3" th:fragment="footer">
-    <span class="text-muted">&copy; 2026 Gestion des Absences — ENSAM Casablanca</span>
+<footer class="footer" th:fragment="footer" sec:authorize="isAuthenticated()">
+    ENSAM Casablanca · Gestion des Absences · &copy; 2026
 </footer>
 </body>
 </html>
