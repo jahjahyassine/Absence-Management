@@ -5,7 +5,7 @@ vérifiée par les gates, puis commitée séparément.
 
 ## Phase 0 — Bootstrap
 - [x] P0-0 (backend-core) — `STYLE_NOTES.md` : conventions du projet professeur
-- [ ] P0-1 (backend-core) — `pom.xml`, application, `application.properties`, `.gitignore`
+- [x] P0-1 (backend-core) — `pom.xml`, application, `application.properties`, `.gitignore`
 
 ## Phase 1 — Domaine
 - [ ] P1-1 (backend-core) — 3 enums + 9 entités
