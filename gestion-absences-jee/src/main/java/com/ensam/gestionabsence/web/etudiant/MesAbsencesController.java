@@ -51,14 +51,8 @@ public class MesAbsencesController {
         for (Absence a : resultat.getContent()) {
             justifiees.put(a.getId(), absenceManager.estJustifiee(a));
         }
-        Map<Long, Boolean> justificatifsActifs = new LinkedHashMap<Long, Boolean>();
-        List<Justificatif> justificatifs = justificatifManager.listerPourEtudiant(principal.getName());
-        for (Justificatif j : justificatifs) {
-            if (j.getStatut() == StatutJustificatif.EN_ATTENTE
-                    || j.getStatut() == StatutJustificatif.ACCEPTE) {
-                justificatifsActifs.put(j.getAbsence().getId(), Boolean.TRUE);
-            }
-        }
+        Map<Long, Boolean> justificatifsActifs = construireJustificatifsActifs(
+                resultat.getContent(), justificatifManager.listerPourEtudiant(principal.getName()));
         model.addAttribute("items", resultat.getContent());
         model.addAttribute("stats", statistiqueManager.pourEtudiant(principal.getName()));
         model.addAttribute("matieres", matiereManager.lister());
@@ -70,6 +64,21 @@ public class MesAbsencesController {
         model.addAttribute("justifiees", justifiees);
         model.addAttribute("justificatifsActifs", justificatifsActifs);
         return "etudiant/mes-absences";
+    }
+
+    private Map<Long, Boolean> construireJustificatifsActifs(List<Absence> absences,
+                                                             List<Justificatif> justificatifs) {
+        Map<Long, Boolean> justificatifsActifs = new LinkedHashMap<Long, Boolean>();
+        for (Absence a : absences) {
+            justificatifsActifs.put(a.getId(), Boolean.FALSE);
+        }
+        for (Justificatif j : justificatifs) {
+            if (j.getStatut() == StatutJustificatif.EN_ATTENTE
+                    || j.getStatut() == StatutJustificatif.ACCEPTE) {
+                justificatifsActifs.put(j.getAbsence().getId(), Boolean.TRUE);
+            }
+        }
+        return justificatifsActifs;
     }
 
     private int[] construirePages(Page<Absence> resultat) {
