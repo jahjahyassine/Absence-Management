@@ -27,7 +27,7 @@ vérifiée par les gates, puis commitée séparément.
 - [x] P4-R2 (reviewer) — ré-audit → **GATE 3** (`phase-4-ok`)
 
 ## Phase 5 — Livraison
-- [ ] P5-1 (orchestrator) — démarrage MySQL + profil `dev`, log `Started GestionAbsenceApplication`
+- [x] P5-1 (orchestrator) — démarrage MySQL + profil `dev`, log `Started GestionAbsenceApplication`, seeder et smoke HTTP vérifiés
 - [x] P5-2 (test-dev) — `README.md` en français
 - [ ] P5-3 (orchestrator) — rapport final, tag `v1.0`
 
