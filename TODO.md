@@ -4,7 +4,7 @@ Liste d'exécution tirée de `gestion-absences-jee/PLAN.md`. Chaque tâche est c
 vérifiée par les gates, puis commitée séparément.
 
 ## Phase 0 — Bootstrap
-- [ ] P0-0 (backend-core) — `STYLE_NOTES.md` : conventions du projet professeur
+- [x] P0-0 (backend-core) — `STYLE_NOTES.md` : conventions du projet professeur
 - [ ] P0-1 (backend-core) — `pom.xml`, application, `application.properties`, `.gitignore`
 
 ## Phase 1 — Domaine
