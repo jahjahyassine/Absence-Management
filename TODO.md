@@ -10,7 +10,7 @@ vérifiée par les gates, puis commitée séparément.
 ## Phase 1 — Domaine
 - [x] P1-1 (backend-core) — 3 enums + 9 entités
 - [x] P1-2 (backend-core) — 9 repositories + requêtes de recherche/statistiques
-- [ ] P1-3 (backend-core) — `FileStorageConfig` + `DataSeeder` (profil `dev`)
+- [x] P1-3 (backend-core) — `FileStorageConfig` + `DataSeeder` (profil `dev`)
 - [ ] P1-4 (test-dev) — config H2 + `ContextLoadsTest` → **GATE 1** (`phase-1-ok`)
 
 ## Phase 2 / 3 — Services, web et UI
