@@ -28,7 +28,7 @@ vérifiée par les gates, puis commitée séparément.
 
 ## Phase 5 — Livraison
 - [ ] P5-1 (orchestrator) — démarrage MySQL + profil `dev`, log `Started GestionAbsenceApplication`
-- [ ] P5-2 (test-dev) — `README.md` en français
+- [x] P5-2 (test-dev) — `README.md` en français
 - [ ] P5-3 (orchestrator) — rapport final, tag `v1.0`
 
 ## Hors périmètre (stretch goals, après Phase 5 verte)
