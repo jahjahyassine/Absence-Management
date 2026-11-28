@@ -38,7 +38,7 @@ Vérification effectuée :
 
 - log : `Started GestionAbsenceApplication in 4.4 seconds` ;
 - base `gestionabsences-db` : 3 utilisateurs, 1 étudiant, 1 enseignant, 1 classe, 1 matière, 1 affectation, 1 séance et 1 absence créés par le seeder ;
-- connexion HTTP effective pour les trois comptes (302 vers la page d'accueil du rôle) ;
+- connexion HTTP effective pour les trois comptes (redirection vers la page d'accueil du rôle) ; le formulaire envoie le paramètre `username` attendu par Spring Security ;
 - 29 pages GET contrôlées en HTTP avec une session réelle : 200 pour les pages autorisées, 403 pour un étudiant sur `/admin/dashboard` ;
 - un défaut d'affichage détecté en runtime sur `/etudiant/mes-absences` (`!justificatifsActifs[a.id]` évaluait `!null` quand une absence n'avait pas de justificatif) a été corrigé dans `MesAbsencesController` (commit `98e79f8`) puis re-vérifié ;
 - le pilote MySQL Connector/J interroge `INFORMATION_SCHEMA.KEYWORDS.RESERVED`, colonne absente de MariaDB 11 : le projet utilise désormais le pilote JDBC MariaDB, ce qui supprime l'erreur `Unknown column 'RESERVED'` et permet à Hibernate de résoudre le dialecte sans surcharge.
