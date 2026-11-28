@@ -32,14 +32,7 @@ mvn -q test
 mvn spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
-Avec **MariaDB 11**, Hibernate 6.4 ne peut pas lire les métadonnées JDBC de façon fiable ; utiliser alors :
-
-```bash
-SPRING_JPA_DATABASE_PLATFORM=org.hibernate.dialect.MySQLDialect \
-  mvn spring-boot:run -Dspring-boot.run.profiles=dev
-```
-
-MySQL 8 ne nécessite pas cette surcharge. L'application écoute sur `http://localhost:8090/login`.
+Le projet utilise le pilote JDBC MariaDB et l'URL `jdbc:mariadb://...` : Hibernate lit correctement les métadonnées JDBC et résout le dialecte automatiquement. Aucune variable `SPRING_JPA_DATABASE_PLATFORM` n'est nécessaire. L'application écoute sur `http://localhost:8090/login`.
 
 Vérification effectuée :
 
@@ -47,7 +40,8 @@ Vérification effectuée :
 - base `gestionabsences-db` : 3 utilisateurs, 1 étudiant, 1 enseignant, 1 classe, 1 matière, 1 affectation, 1 séance et 1 absence créés par le seeder ;
 - connexion HTTP effective pour les trois comptes (302 vers la page d'accueil du rôle) ;
 - 29 pages GET contrôlées en HTTP avec une session réelle : 200 pour les pages autorisées, 403 pour un étudiant sur `/admin/dashboard` ;
-- un défaut d'affichage détecté en runtime sur `/etudiant/mes-absences` (`!justificatifsActifs[a.id]` évaluait `!null` quand une absence n'avait pas de justificatif) a été corrigé dans `MesAbsencesController` (commit `98e79f8`) puis re-vérifié.
+- un défaut d'affichage détecté en runtime sur `/etudiant/mes-absences` (`!justificatifsActifs[a.id]` évaluait `!null` quand une absence n'avait pas de justificatif) a été corrigé dans `MesAbsencesController` (commit `98e79f8`) puis re-vérifié ;
+- le pilote MySQL Connector/J interroge `INFORMATION_SCHEMA.KEYWORDS.RESERVED`, colonne absente de MariaDB 11 : le projet utilise désormais le pilote JDBC MariaDB, ce qui supprime l'erreur `Unknown column 'RESERVED'` et permet à Hibernate de résoudre le dialecte sans surcharge.
 
 ## 4. Démonstration en 10 étapes (scénario SDD §3.6)
 

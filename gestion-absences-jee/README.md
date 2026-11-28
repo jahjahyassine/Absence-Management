@@ -12,13 +12,13 @@ Application web de gestion des absences pour l'ENSAM Casablanca. Elle permet de 
 - **Bootstrap 5** (WebJar)
 - **Lombok**
 - **H2** pour les tests
-- **MySQL** pour l'exécution runtime
+- **MariaDB** pour l'exécution runtime (pilote JDBC MariaDB)
 
 ## Prérequis
 
 - JDK 17+
 - Maven
-- MySQL ou MariaDB accessible sur `localhost:3306`
+- MariaDB accessible sur `localhost:3306`
 - Utilisateur de base de données : `root`
 - Mot de passe : vide
 
@@ -38,7 +38,7 @@ mvn -q test
 mvn spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
-> **Note MariaDB 11** : avec MariaDB 11, Hibernate 6.4 ne peut pas lire les métadonnées JDBC de manière fiable. Si le démarrage échoue avec `Unable to determine Dialect without JDBC metadata`, lancer avec `SPRING_JPA_DATABASE_PLATFORM=org.hibernate.dialect.MySQLDialect mvn spring-boot:run -Dspring-boot.run.profiles=dev`. MySQL 8 ne nécessite pas cette surcharge.
+> Le projet utilise l'URL `jdbc:mariadb://...` et le pilote JDBC MariaDB : Hibernate lit ainsi les métadonnées JDBC et résout le dialecte automatiquement. Aucune variable `SPRING_JPA_DATABASE_PLATFORM` n'est nécessaire.
 
 ## Accès runtime
 
