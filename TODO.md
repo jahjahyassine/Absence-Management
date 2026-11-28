@@ -11,7 +11,7 @@ vérifiée par les gates, puis commitée séparément.
 - [x] P1-1 (backend-core) — 3 enums + 9 entités
 - [x] P1-2 (backend-core) — 9 repositories + requêtes de recherche/statistiques
 - [x] P1-3 (backend-core) — `FileStorageConfig` + `DataSeeder` (profil `dev`)
-- [ ] P1-4 (test-dev) — config H2 + `ContextLoadsTest` → **GATE 1** (`phase-1-ok`)
+- [x] P1-4 (test-dev) — config H2 + `ContextLoadsTest` → **GATE 1** (`phase-1-ok`)
 
 ## Phase 2 / 3 — Services, web et UI
 - [ ] P2-S1 (service-dev) ∥ P2-U1 (ui-dev) — exceptions, formulaires, 6 services / layout + login + erreurs
