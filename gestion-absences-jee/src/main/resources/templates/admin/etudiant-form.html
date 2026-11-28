@@ -6,63 +6,88 @@
 <head>
     <meta charset="UTF-8"/>
     <title>Étudiant — Gestion des Absences</title>
-    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}"/>
 </head>
 <body>
 <section layout:fragment="content">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="page-title mb-0" th:text="${id != null} ? 'Modification d’un étudiant' : 'Nouvel étudiant'">Nouvel étudiant</h1>
-        <a class="btn btn-outline-secondary" th:href="@{/admin/etudiants}">Retour à la liste</a>
+    <div class="page-header">
+        <div class="page-header__titles">
+            <h1 class="page-title" th:text="${id != null} ? 'Modification d’un étudiant' : 'Nouvel étudiant'">Nouvel étudiant</h1>
+            <p class="page-subtitle">Renseignez les informations puis enregistrez le dossier.</p>
+        </div>
+        <div class="page-header__actions">
+            <a class="btn-app btn-app--ghost" th:href="@{/admin/etudiants}">
+                <i class="bi bi-arrow-left" aria-hidden="true"></i> Retour à la liste
+            </a>
+        </div>
     </div>
-    <div th:if="${message}" class="alert alert-success" role="alert" th:text="${message}"></div>
-    <div th:if="${erreur}" class="alert alert-danger" role="alert" th:text="${erreur}"></div>
+
+    <div th:if="${message}" class="flash flash--success" role="alert">
+        <i class="bi bi-check-circle flash__icon" aria-hidden="true"></i>
+        <span class="flash__text" th:text="${message}"></span>
+    </div>
+    <div th:if="${erreur}" class="flash flash--error" role="alert">
+        <i class="bi bi-x-circle flash__icon" aria-hidden="true"></i>
+        <span class="flash__text" th:text="${erreur}"></span>
+    </div>
 
     <form method="post"
           th:action="${id != null} ? @{/admin/etudiants/{id}/modifier(id=${id})} : @{/admin/etudiants/nouveau}"
           th:object="${form}">
-        <div class="row g-3">
-            <div class="col-md-6">
-                <label for="nom" class="form-label">Nom</label>
-                <input type="text" class="form-control" id="nom" th:field="*{nom}" maxlength="100"
-                       required="required"/>
-                <span class="text-danger d-block small" th:errors="*{nom}"></span>
-            </div>
-            <div class="col-md-6">
-                <label for="prenom" class="form-label">Prénom</label>
-                <input type="text" class="form-control" id="prenom" th:field="*{prenom}" maxlength="100"
-                       required="required"/>
-                <span class="text-danger d-block small" th:errors="*{prenom}"></span>
-            </div>
-            <div class="col-md-6">
-                <label for="email" class="form-label">Adresse e-mail</label>
-                <input type="email" class="form-control" id="email" th:field="*{email}" maxlength="150"
-                       required="required"/>
-                <span class="text-danger d-block small" th:errors="*{email}"></span>
-            </div>
-            <div class="col-md-6">
-                <label for="numeroInscription" class="form-label">Numéro d'inscription</label>
-                <input type="text" class="form-control" id="numeroInscription" th:field="*{numeroInscription}"
-                       maxlength="50" required="required"/>
-                <span class="text-danger d-block small" th:errors="*{numeroInscription}"></span>
-            </div>
-            <div class="col-md-6">
-                <label for="dateInscription" class="form-label">Date d'inscription</label>
-                <input type="date" class="form-control" id="dateInscription" th:field="*{dateInscription}"
-                       required="required"/>
-                <span class="text-danger d-block small" th:errors="*{dateInscription}"></span>
-            </div>
-            <div class="col-md-6">
-                <label for="classeId" class="form-label">Classe</label>
-                <select class="form-select" id="classeId" th:field="*{classeId}" required="required">
-                    <option value="">Choisir une classe</option>
-                    <option th:each="c : ${classes}" th:value="${c.id}" th:text="${c.nom}"></option>
-                </select>
-                <span class="text-danger d-block small" th:errors="*{classeId}"></span>
+        <div class="app-card">
+            <div class="app-card__header">Informations de l'étudiant</div>
+            <div class="app-card__body">
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="nom" class="form-label">Nom <span class="required" aria-hidden="true">*</span></label>
+                        <input type="text" class="form-control" id="nom" th:field="*{nom}" maxlength="100"
+                               required="required" th:classappend="${#fields.hasErrors('nom')} ? ' is-invalid' : ''"/>
+                        <span class="field-error" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}"></span>
+                    </div>
+                    <div class="form-field">
+                        <label for="prenom" class="form-label">Prénom <span class="required" aria-hidden="true">*</span></label>
+                        <input type="text" class="form-control" id="prenom" th:field="*{prenom}" maxlength="100"
+                               required="required" th:classappend="${#fields.hasErrors('prenom')} ? ' is-invalid' : ''"/>
+                        <span class="field-error" th:if="${#fields.hasErrors('prenom')}" th:errors="*{prenom}"></span>
+                    </div>
+                    <div class="form-field">
+                        <label for="email" class="form-label">Adresse e-mail <span class="required" aria-hidden="true">*</span></label>
+                        <input type="email" class="form-control" id="email" th:field="*{email}" maxlength="150"
+                               required="required" th:classappend="${#fields.hasErrors('email')} ? ' is-invalid' : ''"/>
+                        <span class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+                    </div>
+                    <div class="form-field">
+                        <label for="numeroInscription" class="form-label">Numéro d'inscription <span class="required" aria-hidden="true">*</span></label>
+                        <input type="text" class="form-control" id="numeroInscription" th:field="*{numeroInscription}"
+                               maxlength="50" required="required"
+                               th:classappend="${#fields.hasErrors('numeroInscription')} ? ' is-invalid' : ''"/>
+                        <span class="field-error" th:if="${#fields.hasErrors('numeroInscription')}"
+                              th:errors="*{numeroInscription}"></span>
+                    </div>
+                    <div class="form-field">
+                        <label for="dateInscription" class="form-label">Date d'inscription <span class="required" aria-hidden="true">*</span></label>
+                        <input type="date" class="form-control" id="dateInscription" th:field="*{dateInscription}"
+                               required="required"
+                               th:classappend="${#fields.hasErrors('dateInscription')} ? ' is-invalid' : ''"/>
+                        <span class="field-error" th:if="${#fields.hasErrors('dateInscription')}"
+                              th:errors="*{dateInscription}"></span>
+                    </div>
+                    <div class="form-field">
+                        <label for="classeId" class="form-label">Classe <span class="required" aria-hidden="true">*</span></label>
+                        <select class="form-select" id="classeId" th:field="*{classeId}" required="required"
+                                th:classappend="${#fields.hasErrors('classeId')} ? ' is-invalid' : ''">
+                            <option value="">Choisir une classe</option>
+                            <option th:each="c : ${classes}" th:value="${c.id}" th:text="${c.nom}"></option>
+                        </select>
+                        <span class="field-error" th:if="${#fields.hasErrors('classeId')}" th:errors="*{classeId}"></span>
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="mt-4 d-flex gap-2">
-            <button type="submit" class="btn btn-primary">Enregistrer</button>
-            <a class="btn btn-outline-secondary" th:href="@{/admin/etudiants}">Annuler</a>
+        <div class="form-actions">
+            <a class="btn-app btn-app--ghost" th:href="@{/admin/etudiants}">Annuler</a>
+            <button type="submit" class="btn-app btn-app--primary">
+                <i class="bi bi-check2-circle" aria-hidden="true"></i> Enregistrer
+            </button>
         </div>
     </form>
 </section>

@@ -6,107 +6,123 @@
 <head>
     <meta charset="UTF-8"/>
     <title>Tableau de bord — Gestion des Absences</title>
-    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}"/>
 </head>
 <body>
 <section layout:fragment="content">
-    <h1 class="page-title">Tableau de bord</h1>
-    <div th:if="${message}" class="alert alert-success" role="alert" th:text="${message}"></div>
-    <div th:if="${erreur}" class="alert alert-danger" role="alert" th:text="${erreur}"></div>
+    <div class="page-header">
+        <div class="page-header__titles">
+            <h1 class="page-title">Tableau de bord</h1>
+            <p class="page-subtitle">Vue d'ensemble des étudiants et des absences enregistrées.</p>
+        </div>
+    </div>
 
-    <div class="row g-3 mb-4">
-        <div class="col-6 col-lg-3">
-            <div class="card h-100">
-                <div class="card-body">
-                    <div class="text-muted small">Étudiants inscrits</div>
-                    <div class="h4 mb-0" th:text="${stats.nbEtudiants}"></div>
-                </div>
+    <div th:if="${message}" class="flash flash--success" role="alert">
+        <i class="bi bi-check-circle flash__icon" aria-hidden="true"></i>
+        <span class="flash__text" th:text="${message}"></span>
+    </div>
+    <div th:if="${erreur}" class="flash flash--error" role="alert">
+        <i class="bi bi-x-circle flash__icon" aria-hidden="true"></i>
+        <span class="flash__text" th:text="${erreur}"></span>
+    </div>
+
+    <div class="stat-grid">
+        <div class="app-card stat-card">
+            <span class="stat-card__icon stat-card__icon--navy"><i class="bi bi-people" aria-hidden="true"></i></span>
+            <div class="stat-card__body">
+                <div class="stat-card__value" th:text="${stats.nbEtudiants}"></div>
+                <div class="stat-card__label">Étudiants inscrits</div>
             </div>
         </div>
-        <div class="col-6 col-lg-3">
-            <div class="card h-100">
-                <div class="card-body">
-                    <div class="text-muted small">Absences enregistrées</div>
-                    <div class="h4 mb-0" th:text="${stats.nbAbsences}"></div>
-                </div>
+        <div class="app-card stat-card">
+            <span class="stat-card__icon stat-card__icon--info"><i class="bi bi-calendar-check" aria-hidden="true"></i></span>
+            <div class="stat-card__body">
+                <div class="stat-card__value" th:text="${stats.nbAbsences}"></div>
+                <div class="stat-card__label">Absences enregistrées</div>
             </div>
         </div>
-        <div class="col-6 col-lg-3">
-            <div class="card h-100">
-                <div class="card-body">
-                    <div class="text-muted small">Absences justifiées</div>
-                    <div class="h4 mb-0 text-success" th:text="${stats.justifiees}"></div>
-                </div>
+        <div class="app-card stat-card">
+            <span class="stat-card__icon stat-card__icon--success"><i class="bi bi-check-circle" aria-hidden="true"></i></span>
+            <div class="stat-card__body">
+                <div class="stat-card__value" th:text="${stats.justifiees}"></div>
+                <div class="stat-card__label">Absences justifiées</div>
             </div>
         </div>
-        <div class="col-6 col-lg-3">
-            <div class="card h-100">
-                <div class="card-body">
-                    <div class="text-muted small">Absences non justifiées</div>
-                    <div class="h4 mb-0 text-danger" th:text="${stats.nonJustifiees}"></div>
-                </div>
+        <div class="app-card stat-card">
+            <span class="stat-card__icon stat-card__icon--danger"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
+            <div class="stat-card__body">
+                <div class="stat-card__value" th:text="${stats.nonJustifiees}"></div>
+                <div class="stat-card__label">Absences non justifiées</div>
             </div>
         </div>
     </div>
 
     <div class="row g-4">
-        <div class="col-lg-4">
-            <div class="card h-100">
-                <div class="card-header">Absences par classe</div>
-                <div class="card-body p-0">
-                    <table class="table table-sm mb-0">
-                        <thead>
-                        <tr>
-                            <th>Classe</th>
-                            <th class="text-end">Absences</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr th:each="e : ${stats.parClasse}">
-                            <td th:text="${e.key}"></td>
-                            <td class="text-end" th:text="${e.value}"></td>
-                        </tr>
-                        </tbody>
-                    </table>
+        <div class="col-lg-6">
+            <div class="app-card h-100">
+                <div class="app-card__header">Répartition par classe</div>
+                <div class="app-card__body">
+                    <div th:if="${stats.parClasse.isEmpty()}" class="empty-state">
+                        <i class="bi bi-mortarboard empty-state__icon" aria-hidden="true"></i>
+                        <p class="empty-state__text">Aucune absence enregistrée par classe.</p>
+                    </div>
+                    <div th:unless="${stats.parClasse.isEmpty()}">
+                        <div class="bar-row" th:each="e : ${stats.parClasse}">
+                            <span th:text="${e.key}"></span>
+                            <div class="bar-track">
+                                <div class="bar-fill"
+                                     th:style="'width: ' + ${stats.nbAbsences > 0 ? (e.value * 100 / stats.nbAbsences) : 0} + '%'"></div>
+                            </div>
+                            <span th:text="${e.value}"></span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="col-lg-4">
-            <div class="card h-100">
-                <div class="card-header">Absences par matière</div>
-                <div class="card-body p-0">
-                    <table class="table table-sm mb-0">
-                        <thead>
-                        <tr>
-                            <th>Matière</th>
-                            <th class="text-end">Absences</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr th:each="e : ${stats.parMatiere}">
-                            <td th:text="${e.key}"></td>
-                            <td class="text-end" th:text="${e.value}"></td>
-                        </tr>
-                        </tbody>
-                    </table>
+        <div class="col-lg-6">
+            <div class="app-card h-100">
+                <div class="app-card__header">Répartition par matière</div>
+                <div class="app-card__body">
+                    <div th:if="${stats.parMatiere.isEmpty()}" class="empty-state">
+                        <i class="bi bi-book empty-state__icon" aria-hidden="true"></i>
+                        <p class="empty-state__text">Aucune absence enregistrée par matière.</p>
+                    </div>
+                    <div th:unless="${stats.parMatiere.isEmpty()}">
+                        <div class="bar-row" th:each="e : ${stats.parMatiere}">
+                            <span th:text="${e.key}"></span>
+                            <div class="bar-track">
+                                <div class="bar-fill bar-fill--navy"
+                                     th:style="'width: ' + ${stats.nbAbsences > 0 ? (e.value * 100 / stats.nbAbsences) : 0} + '%'"></div>
+                            </div>
+                            <span th:text="${e.value}"></span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="col-lg-4">
-            <div class="card h-100">
-                <div class="card-header">Étudiants à taux d'absence élevé</div>
-                <div class="card-body p-0">
-                    <table class="table table-sm mb-0">
+        <div class="col-12">
+            <div class="app-card">
+                <div class="app-card__header">
+                    <span>Étudiants à taux d'absence élevé</span>
+                    <span class="status-badge status-badge--danger">5 absences non justifiées ou plus</span>
+                </div>
+                <div class="app-card__body app-card__body--flush">
+                    <div th:if="${stats.etudiantsTauxEleve.isEmpty()}" class="empty-state">
+                        <i class="bi bi-check2-circle empty-state__icon" aria-hidden="true"></i>
+                        <p class="empty-state__text">Aucun étudiant n'a atteint le seuil d'absences non justifiées.</p>
+                    </div>
+                    <table th:unless="${stats.etudiantsTauxEleve.isEmpty()}" class="table-app">
                         <thead>
                         <tr>
                             <th>Étudiant</th>
-                            <th class="text-end">Absences non justifiées</th>
+                            <th class="cell-num">Absences non justifiées</th>
                         </tr>
                         </thead>
                         <tbody>
                         <tr th:each="e : ${stats.etudiantsTauxEleve}">
                             <td th:text="${e.key}"></td>
-                            <td class="text-end" th:text="${e.value}"></td>
+                            <td class="cell-num">
+                                <span class="status-badge status-badge--danger" th:text="${e.value}"></span>
+                            </td>
                         </tr>
                         </tbody>
                     </table>
@@ -115,8 +131,10 @@
         </div>
     </div>
 
-    <div class="mt-4">
-        <a class="btn btn-outline-primary" th:href="@{/admin/absences}">Consulter toutes les absences</a>
+    <div class="page-header__actions mt-4">
+        <a class="btn-app btn-app--secondary" th:href="@{/admin/absences}">
+            <i class="bi bi-arrow-right" aria-hidden="true"></i> Consulter toutes les absences
+        </a>
     </div>
 </section>
 </body>
