@@ -8,7 +8,7 @@ vérifiée par les gates, puis commitée séparément.
 - [x] P0-1 (backend-core) — `pom.xml`, application, `application.properties`, `.gitignore`
 
 ## Phase 1 — Domaine
-- [ ] P1-1 (backend-core) — 3 enums + 9 entités
+- [x] P1-1 (backend-core) — 3 enums + 9 entités
 - [ ] P1-2 (backend-core) — 9 repositories + requêtes de recherche/statistiques
 - [ ] P1-3 (backend-core) — `FileStorageConfig` + `DataSeeder` (profil `dev`)
 - [ ] P1-4 (test-dev) — config H2 + `ContextLoadsTest` → **GATE 1** (`phase-1-ok`)
