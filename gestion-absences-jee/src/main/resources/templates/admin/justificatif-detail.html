@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/template}"
+      lang="fr">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Détail du justificatif — Gestion des Absences</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}"/>
+</head>
+<body>
+<section layout:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="page-title mb-0">Détail du justificatif</h1>
+        <a class="btn btn-outline-secondary" th:href="@{/admin/justificatifs}">Retour à la liste</a>
+    </div>
+    <div th:if="${message}" class="alert alert-success" role="alert" th:text="${message}"></div>
+    <div th:if="${erreur}" class="alert alert-danger" role="alert" th:text="${erreur}"></div>
+
+    <div class="card mb-4">
+        <div class="card-header">Justificatif</div>
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-3">Étudiant</dt>
+                <dd class="col-sm-9"
+                    th:text="${item.absence.etudiant.utilisateur.nom + ' ' + item.absence.etudiant.utilisateur.prenom}"></dd>
+                <dt class="col-sm-3">Matière</dt>
+                <dd class="col-sm-9" th:text="${item.absence.seance.affectation.matiere.nom}"></dd>
+                <dt class="col-sm-3">Date de séance</dt>
+                <dd class="col-sm-9" th:text="${item.absence.seance.dateSeance}"></dd>
+                <dt class="col-sm-3">Motif du justificatif</dt>
+                <dd class="col-sm-9" th:text="${item.motif}"></dd>
+                <dt class="col-sm-3">Date de soumission</dt>
+                <dd class="col-sm-9" th:text="${item.dateSoumission}"></dd>
+                <dt class="col-sm-3">Statut</dt>
+                <dd class="col-sm-9">
+                    <span class="badge bg-warning text-dark" th:if="${item.statut.toString() == 'EN_ATTENTE'}">En attente</span>
+                    <span class="badge bg-success" th:if="${item.statut.toString() == 'ACCEPTE'}">Accepté</span>
+                    <span class="badge bg-danger" th:if="${item.statut.toString() == 'REFUSE'}">Refusé</span>
+                </dd>
+                <dt class="col-sm-3">Commentaire de l'administrateur</dt>
+                <dd class="col-sm-9" th:text="${item.commentaireAdmin}"></dd>
+                <dt class="col-sm-3">Date de traitement</dt>
+                <dd class="col-sm-9" th:text="${item.dateTraitement}"></dd>
+            </dl>
+            <div class="mt-3">
+                <a class="btn btn-outline-secondary"
+                   th:href="@{/admin/justificatifs/{id}/fichier(id=${item.id})}">Télécharger le fichier</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" th:if="${item.statut.toString() == 'EN_ATTENTE'}">
+        <div class="card-header">Décision administrative</div>
+        <div class="card-body">
+            <form method="post" th:action="@{/admin/justificatifs/{id}/decision(id=${item.id})}">
+                <div class="mb-3">
+                    <label for="commentaire" class="form-label">Commentaire (facultatif)</label>
+                    <textarea class="form-control" id="commentaire" name="commentaire" rows="3" maxlength="255"
+                              th:text="${item.commentaireAdmin}"></textarea>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" name="accepte" value="true" class="btn btn-success">Accepter</button>
+                    <button type="submit" name="accepte" value="false" class="btn btn-danger">Refuser</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+</body>
+</html>

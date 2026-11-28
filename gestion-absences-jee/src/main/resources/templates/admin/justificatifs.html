@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/template}"
+      lang="fr">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Justificatifs — Gestion des Absences</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}"/>
+</head>
+<body>
+<section layout:fragment="content">
+    <h1 class="page-title">Justificatifs</h1>
+    <div th:if="${message}" class="alert alert-success" role="alert" th:text="${message}"></div>
+    <div th:if="${erreur}" class="alert alert-danger" role="alert" th:text="${erreur}"></div>
+
+    <form class="toolbar row g-2 align-items-end" method="get" th:action="@{/admin/justificatifs}">
+        <div class="col-md-4">
+            <label for="statut" class="form-label">Statut</label>
+            <select class="form-select" id="statut" name="statut">
+                <option value="" selected="selected" th:if="${statut == null}">Tous les statuts</option>
+                <option value="" th:if="${statut != null}">Tous les statuts</option>
+                <option value="EN_ATTENTE" selected="selected"
+                        th:if="${statut != null and statut.toString() == 'EN_ATTENTE'}">En attente
+                </option>
+                <option value="EN_ATTENTE" th:if="${statut == null or statut.toString() != 'EN_ATTENTE'}">
+                    En attente
+                </option>
+                <option value="ACCEPTE" selected="selected"
+                        th:if="${statut != null and statut.toString() == 'ACCEPTE'}">Accepté
+                </option>
+                <option value="ACCEPTE" th:if="${statut == null or statut.toString() != 'ACCEPTE'}">Accepté</option>
+                <option value="REFUSE" selected="selected"
+                        th:if="${statut != null and statut.toString() == 'REFUSE'}">Refusé
+                </option>
+                <option value="REFUSE" th:if="${statut == null or statut.toString() != 'REFUSE'}">Refusé</option>
+            </select>
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary">Filtrer</button>
+        </div>
+        <div class="col-auto">
+            <a class="btn btn-outline-secondary" th:href="@{/admin/justificatifs}">Réinitialiser</a>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead>
+            <tr>
+                <th>Étudiant</th>
+                <th>Matière</th>
+                <th>Motif</th>
+                <th>Date de soumission</th>
+                <th>Statut</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="j : ${items}">
+                <td th:text="${j.absence.etudiant.utilisateur.nom + ' ' + j.absence.etudiant.utilisateur.prenom}"></td>
+                <td th:text="${j.absence.seance.affectation.matiere.nom}"></td>
+                <td th:text="${j.motif}"></td>
+                <td th:text="${j.dateSoumission}"></td>
+                <td>
+                    <span class="badge bg-warning text-dark" th:if="${j.statut.toString() == 'EN_ATTENTE'}">En attente</span>
+                    <span class="badge bg-success" th:if="${j.statut.toString() == 'ACCEPTE'}">Accepté</span>
+                    <span class="badge bg-danger" th:if="${j.statut.toString() == 'REFUSE'}">Refusé</span>
+                </td>
+                <td>
+                    <div class="d-flex gap-1 align-items-center">
+                        <a class="btn btn-sm btn-outline-info"
+                           th:href="@{/admin/justificatifs/{id}(id=${j.id})}"
+                           title="Voir le détail" aria-label="Voir le détail">Détail</a>
+                        <a class="btn btn-sm btn-outline-secondary"
+                           th:href="@{/admin/justificatifs/{id}/fichier(id=${j.id})}"
+                           title="Télécharger le fichier" aria-label="Télécharger le fichier">Fichier</a>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
+</html>

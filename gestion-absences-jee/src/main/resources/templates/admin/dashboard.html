@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/template}"
+      lang="fr">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Tableau de bord — Gestion des Absences</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}"/>
+</head>
+<body>
+<section layout:fragment="content">
+    <h1 class="page-title">Tableau de bord</h1>
+    <div th:if="${message}" class="alert alert-success" role="alert" th:text="${message}"></div>
+    <div th:if="${erreur}" class="alert alert-danger" role="alert" th:text="${erreur}"></div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Étudiants inscrits</div>
+                    <div class="h4 mb-0" th:text="${stats.nbEtudiants}"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Absences enregistrées</div>
+                    <div class="h4 mb-0" th:text="${stats.nbAbsences}"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Absences justifiées</div>
+                    <div class="h4 mb-0 text-success" th:text="${stats.justifiees}"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Absences non justifiées</div>
+                    <div class="h4 mb-0 text-danger" th:text="${stats.nonJustifiees}"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="card h-100">
+                <div class="card-header">Absences par classe</div>
+                <div class="card-body p-0">
+                    <table class="table table-sm mb-0">
+                        <thead>
+                        <tr>
+                            <th>Classe</th>
+                            <th class="text-end">Absences</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="e : ${stats.parClasse}">
+                            <td th:text="${e.key}"></td>
+                            <td class="text-end" th:text="${e.value}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card h-100">
+                <div class="card-header">Absences par matière</div>
+                <div class="card-body p-0">
+                    <table class="table table-sm mb-0">
+                        <thead>
+                        <tr>
+                            <th>Matière</th>
+                            <th class="text-end">Absences</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="e : ${stats.parMatiere}">
+                            <td th:text="${e.key}"></td>
+                            <td class="text-end" th:text="${e.value}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card h-100">
+                <div class="card-header">Étudiants à taux d'absence élevé</div>
+                <div class="card-body p-0">
+                    <table class="table table-sm mb-0">
+                        <thead>
+                        <tr>
+                            <th>Étudiant</th>
+                            <th class="text-end">Absences non justifiées</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="e : ${stats.etudiantsTauxEleve}">
+                            <td th:text="${e.key}"></td>
+                            <td class="text-end" th:text="${e.value}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a class="btn btn-outline-primary" th:href="@{/admin/absences}">Consulter toutes les absences</a>
+    </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/template}"
+      lang="fr">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Matière — Gestion des Absences</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}"/>
+</head>
+<body>
+<section layout:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="page-title mb-0"
+            th:text="${form.id != null} ? 'Modification d’une matière' : 'Nouvelle matière'">Nouvelle matière</h1>
+        <a class="btn btn-outline-secondary" th:href="@{/admin/matieres}">Retour à la liste</a>
+    </div>
+    <div th:if="${message}" class="alert alert-success" role="alert" th:text="${message}"></div>
+    <div th:if="${erreur}" class="alert alert-danger" role="alert" th:text="${erreur}"></div>
+
+    <form method="post"
+          th:action="${form.id} != null ? @{/admin/matieres/{id}/modifier(id=${form.id})} : @{/admin/matieres/nouveau}"
+          th:object="${form}">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label for="code" class="form-label">Code</label>
+                <input type="text" class="form-control" id="code" th:field="*{code}" maxlength="20"
+                       required="required"/>
+                <span class="text-danger d-block small" th:errors="*{code}"></span>
+            </div>
+            <div class="col-md-8">
+                <label for="nom" class="form-label">Nom de la matière</label>
+                <input type="text" class="form-control" id="nom" th:field="*{nom}" maxlength="100"
+                       required="required"/>
+                <span class="text-danger d-block small" th:errors="*{nom}"></span>
+            </div>
+            <div class="col-12">
+                <label for="description" class="form-label">Description</label>
+                <textarea class="form-control" id="description" th:field="*{description}" rows="3"
+                          maxlength="255"></textarea>
+                <span class="text-danger d-block small" th:errors="*{description}"></span>
+            </div>
+            <div class="col-md-4">
+                <label for="volumeHoraire" class="form-label">Volume horaire (heures)</label>
+                <input type="number" class="form-control" id="volumeHoraire" th:field="*{volumeHoraire}" min="0"/>
+                <span class="text-danger d-block small" th:errors="*{volumeHoraire}"></span>
+            </div>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <a class="btn btn-outline-secondary" th:href="@{/admin/matieres}">Annuler</a>
+        </div>
+    </form>
+</section>
+</body>
+</html>

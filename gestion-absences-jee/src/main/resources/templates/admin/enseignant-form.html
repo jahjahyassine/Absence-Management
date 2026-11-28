@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/template}"
+      lang="fr">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Enseignant — Gestion des Absences</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}"/>
+</head>
+<body>
+<section layout:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="page-title mb-0"
+            th:text="${id != null} ? 'Modification d’un enseignant' : 'Nouvel enseignant'">Nouvel enseignant</h1>
+        <a class="btn btn-outline-secondary" th:href="@{/admin/enseignants}">Retour à la liste</a>
+    </div>
+    <div th:if="${message}" class="alert alert-success" role="alert" th:text="${message}"></div>
+    <div th:if="${erreur}" class="alert alert-danger" role="alert" th:text="${erreur}"></div>
+
+    <form method="post"
+          th:action="${id != null} ? @{/admin/enseignants/{id}/modifier(id=${id})} : @{/admin/enseignants/nouveau}"
+          th:object="${form}">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label for="nom" class="form-label">Nom</label>
+                <input type="text" class="form-control" id="nom" th:field="*{nom}" maxlength="100"
+                       required="required"/>
+                <span class="text-danger d-block small" th:errors="*{nom}"></span>
+            </div>
+            <div class="col-md-6">
+                <label for="prenom" class="form-label">Prénom</label>
+                <input type="text" class="form-control" id="prenom" th:field="*{prenom}" maxlength="100"
+                       required="required"/>
+                <span class="text-danger d-block small" th:errors="*{prenom}"></span>
+            </div>
+            <div class="col-md-6">
+                <label for="email" class="form-label">Adresse e-mail</label>
+                <input type="email" class="form-control" id="email" th:field="*{email}" maxlength="150"
+                       required="required"/>
+                <span class="text-danger d-block small" th:errors="*{email}"></span>
+            </div>
+            <div class="col-md-6">
+                <label for="matricule" class="form-label">Matricule</label>
+                <input type="text" class="form-control" id="matricule" th:field="*{matricule}" maxlength="50"
+                       required="required"/>
+                <span class="text-danger d-block small" th:errors="*{matricule}"></span>
+            </div>
+            <div class="col-md-6">
+                <label for="specialite" class="form-label">Spécialité</label>
+                <input type="text" class="form-control" id="specialite" th:field="*{specialite}" maxlength="100"/>
+                <span class="text-danger d-block small" th:errors="*{specialite}"></span>
+            </div>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <a class="btn btn-outline-secondary" th:href="@{/admin/enseignants}">Annuler</a>
+        </div>
+    </form>
+</section>
+</body>
+</html>

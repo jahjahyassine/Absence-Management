@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/template}"
+      lang="fr">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Détail de l'étudiant — Gestion des Absences</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}"/>
+</head>
+<body>
+<section layout:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="page-title mb-0"
+            th:text="${item.utilisateur.nom + ' ' + item.utilisateur.prenom}">Détail de l'étudiant</h1>
+        <a class="btn btn-outline-secondary" th:href="@{/admin/etudiants}">Retour à la liste</a>
+    </div>
+    <div th:if="${message}" class="alert alert-success" role="alert" th:text="${message}"></div>
+    <div th:if="${erreur}" class="alert alert-danger" role="alert" th:text="${erreur}"></div>
+
+    <div class="card mb-4">
+        <div class="card-header">Informations de l'étudiant</div>
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-3">Numéro d'inscription</dt>
+                <dd class="col-sm-9" th:text="${item.numeroInscription}"></dd>
+                <dt class="col-sm-3">E-mail</dt>
+                <dd class="col-sm-9" th:text="${item.utilisateur.email}"></dd>
+                <dt class="col-sm-3">Classe</dt>
+                <dd class="col-sm-9" th:text="${item.classe.nom}"></dd>
+                <dt class="col-sm-3">Date d'inscription</dt>
+                <dd class="col-sm-9" th:text="${item.dateInscription}"></dd>
+                <dt class="col-sm-3">Compte</dt>
+                <dd class="col-sm-9">
+                    <span class="badge bg-success" th:if="${item.utilisateur.actif}">Actif</span>
+                    <span class="badge bg-secondary" th:if="${!item.utilisateur.actif}">Inactif</span>
+                </dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Total des absences</div>
+                    <div class="h4 mb-0" th:text="${stats.total}"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Heures d'absence</div>
+                    <div class="h4 mb-0" th:text="${stats.heures}"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Justifiées</div>
+                    <div class="h4 mb-0 text-success" th:text="${stats.justifiees}"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Non justifiées</div>
+                    <div class="h4 mb-0 text-danger" th:text="${stats.nonJustifiees}"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">Historique des absences</div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-striped mb-0">
+                    <thead>
+                    <tr>
+                        <th>Date de séance</th>
+                        <th>Matière</th>
+                        <th>Durée</th>
+                        <th>Motif</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="a : ${absences}">
+                        <td th:text="${a.seance.dateSeance}"></td>
+                        <td th:text="${a.seance.affectation.matiere.nom}"></td>
+                        <td th:text="${a.duree + ' min'}"></td>
+                        <td th:text="${a.motif}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

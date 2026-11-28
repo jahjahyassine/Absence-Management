@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/template}"
+      lang="fr">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Classe — Gestion des Absences</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}"/>
+</head>
+<body>
+<section layout:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="page-title mb-0"
+            th:text="${form.id != null} ? 'Modification d’une classe' : 'Nouvelle classe'">Nouvelle classe</h1>
+        <a class="btn btn-outline-secondary" th:href="@{/admin/classes}">Retour à la liste</a>
+    </div>
+    <div th:if="${message}" class="alert alert-success" role="alert" th:text="${message}"></div>
+    <div th:if="${erreur}" class="alert alert-danger" role="alert" th:text="${erreur}"></div>
+
+    <form method="post"
+          th:action="${form.id} != null ? @{/admin/classes/{id}/modifier(id=${form.id})} : @{/admin/classes/nouveau}"
+          th:object="${form}">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label for="nom" class="form-label">Nom de la classe</label>
+                <input type="text" class="form-control" id="nom" th:field="*{nom}" maxlength="100"
+                       required="required"/>
+                <span class="text-danger d-block small" th:errors="*{nom}"></span>
+            </div>
+            <div class="col-md-6">
+                <label for="niveau" class="form-label">Niveau</label>
+                <input type="text" class="form-control" id="niveau" th:field="*{niveau}" maxlength="50"/>
+                <span class="text-danger d-block small" th:errors="*{niveau}"></span>
+            </div>
+            <div class="col-md-6">
+                <label for="filiere" class="form-label">Filière</label>
+                <input type="text" class="form-control" id="filiere" th:field="*{filiere}" maxlength="100"/>
+                <span class="text-danger d-block small" th:errors="*{filiere}"></span>
+            </div>
+            <div class="col-md-6">
+                <label for="anneeUniversitaire" class="form-label">Année universitaire</label>
+                <input type="text" class="form-control" id="anneeUniversitaire" th:field="*{anneeUniversitaire}"
+                       maxlength="20" placeholder="2025-2026" required="required"/>
+                <span class="text-danger d-block small" th:errors="*{anneeUniversitaire}"></span>
+            </div>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <a class="btn btn-outline-secondary" th:href="@{/admin/classes}">Annuler</a>
+        </div>
+    </form>
+</section>
+</body>
+</html>
