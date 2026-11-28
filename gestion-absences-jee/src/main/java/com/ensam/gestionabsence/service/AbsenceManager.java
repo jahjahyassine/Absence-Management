@@ -16,6 +16,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
@@ -46,6 +47,9 @@ public class AbsenceManager implements AbsenceService {
 
     @Override
     public List<Long> idsDejaAbsents(Long seanceId) {
+        Seance seance = chargerSeance(seanceId);
+        String email = SecurityContextHolder.getContext().getAuthentication().getName();
+        verifierProprietaire(seance, email);
         List<Absence> absences = absenceRepository.findBySeanceId(seanceId);
         List<Long> ids = new ArrayList<>();
         for (Absence absence : absences) {
@@ -153,6 +157,10 @@ public class AbsenceManager implements AbsenceService {
     private Absence construireAbsence(Seance seance, Long etudiantId) {
         Etudiant etudiant = etudiantRepository.findById(etudiantId)
                 .orElseThrow(() -> new ResourceNotFoundException("Étudiant introuvable : " + etudiantId));
+        // RG06 : l'étudiant doit appartenir à la classe de la séance
+        if (!etudiant.getClasse().getId().equals(seance.getAffectation().getClasse().getId())) {
+            throw new BusinessRuleException("Cet étudiant n'appartient pas à la classe de la séance.");
+        }
         Absence absence = new Absence();
         absence.setEtudiant(etudiant);
         absence.setSeance(seance);

@@ -54,6 +54,7 @@
                             </svg>
                         </a>
                         <a class="btn btn-sm btn-outline-primary"
+                           th:if="${!justificatifsActifs[j.absence.id]}"
                            th:href="@{/etudiant/justificatifs/nouveau(absenceId=${j.absence.id})}"
                            title="Déposer un nouveau justificatif"
                            aria-label="Déposer un nouveau justificatif">

@@ -50,7 +50,7 @@ public class ClasseManager implements ClasseService {
     @Transactional
     public void supprimer(Long id) {
         Classe classe = trouver(id);
-        // une classe utilisée par un étudiant ou une affectation ne peut pas être supprimée
+        // RG03 : une classe utilisée par un étudiant ou une affectation ne peut pas être supprimée
         if (etudiantRepository.existsByClasseId(id) || affectationRepository.existsByClasseId(id)) {
             throw new BusinessRuleException("Cette classe est utilisée par un étudiant ou une affectation.");
         }

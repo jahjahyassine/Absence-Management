@@ -1,7 +1,10 @@
 package com.ensam.gestionabsence.web.etudiant;
 
 import com.ensam.gestionabsence.dao.entities.Absence;
+import com.ensam.gestionabsence.dao.entities.Justificatif;
+import com.ensam.gestionabsence.dao.enums.StatutJustificatif;
 import com.ensam.gestionabsence.service.AbsenceService;
+import com.ensam.gestionabsence.service.JustificatifService;
 import com.ensam.gestionabsence.service.MatiereService;
 import com.ensam.gestionabsence.service.StatistiqueService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,6 +18,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import java.security.Principal;
 import java.time.LocalDate;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 @Controller
 @RequestMapping("/etudiant/mes-absences")
@@ -26,12 +32,13 @@ public class MesAbsencesController {
     private StatistiqueService statistiqueManager;
     @Autowired
     private MatiereService matiereManager;
+    @Autowired
+    private JustificatifService justificatifManager;
 
     @GetMapping
     public String lister(Model model,
                          @RequestParam(name = "page", defaultValue = "0") int page,
                          @RequestParam(name = "taille", defaultValue = "6") int taille,
-                         @RequestParam(name = "search", defaultValue = "") String keyword,
                          @RequestParam(name = "matiereId", required = false) Long matiereId,
                          @RequestParam(name = "du", required = false)
                          @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate du,
@@ -40,15 +47,28 @@ public class MesAbsencesController {
                          Principal principal) {
         Page<Absence> resultat = absenceManager.listerPourEtudiant(
                 principal.getName(), matiereId, du, au, page, taille);
+        Map<Long, Boolean> justifiees = new LinkedHashMap<Long, Boolean>();
+        for (Absence a : resultat.getContent()) {
+            justifiees.put(a.getId(), absenceManager.estJustifiee(a));
+        }
+        Map<Long, Boolean> justificatifsActifs = new LinkedHashMap<Long, Boolean>();
+        List<Justificatif> justificatifs = justificatifManager.listerPourEtudiant(principal.getName());
+        for (Justificatif j : justificatifs) {
+            if (j.getStatut() == StatutJustificatif.EN_ATTENTE
+                    || j.getStatut() == StatutJustificatif.ACCEPTE) {
+                justificatifsActifs.put(j.getAbsence().getId(), Boolean.TRUE);
+            }
+        }
         model.addAttribute("items", resultat.getContent());
         model.addAttribute("stats", statistiqueManager.pourEtudiant(principal.getName()));
         model.addAttribute("matieres", matiereManager.lister());
         model.addAttribute("pages", construirePages(resultat));
         model.addAttribute("page", page);
-        model.addAttribute("keyword", keyword);
         model.addAttribute("matiereId", matiereId);
         model.addAttribute("du", du);
         model.addAttribute("au", au);
+        model.addAttribute("justifiees", justifiees);
+        model.addAttribute("justificatifsActifs", justificatifsActifs);
         return "etudiant/mes-absences";
     }
 

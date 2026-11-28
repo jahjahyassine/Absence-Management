@@ -12,5 +12,7 @@ public class StatistiqueEnseignantDto {
 
     private long total;
     private Map<String, Long> absencesParClasse = new LinkedHashMap<>();
+    private Map<String, Long> absencesParMatiere = new LinkedHashMap<>();
+    private Map<String, Long> absencesParPeriode = new LinkedHashMap<>();
     private Map<String, Long> topEtudiants = new LinkedHashMap<>();
 }

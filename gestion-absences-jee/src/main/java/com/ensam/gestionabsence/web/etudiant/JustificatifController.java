@@ -1,5 +1,7 @@
 package com.ensam.gestionabsence.web.etudiant;
 
+import com.ensam.gestionabsence.dao.entities.Justificatif;
+import com.ensam.gestionabsence.dao.enums.StatutJustificatif;
 import com.ensam.gestionabsence.dto.JustificatifForm;
 import com.ensam.gestionabsence.service.AbsenceService;
 import com.ensam.gestionabsence.service.JustificatifService;
@@ -21,6 +23,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.security.Principal;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 @Controller
 @RequestMapping("/etudiant/justificatifs")
@@ -33,7 +38,16 @@ public class JustificatifController {
 
     @GetMapping
     public String lister(Model model, Principal principal) {
-        model.addAttribute("items", justificatifManager.listerPourEtudiant(principal.getName()));
+        List<Justificatif> justificatifs = justificatifManager.listerPourEtudiant(principal.getName());
+        Map<Long, Boolean> justificatifsActifs = new LinkedHashMap<Long, Boolean>();
+        for (Justificatif j : justificatifs) {
+            if (j.getStatut() == StatutJustificatif.EN_ATTENTE
+                    || j.getStatut() == StatutJustificatif.ACCEPTE) {
+                justificatifsActifs.put(j.getAbsence().getId(), Boolean.TRUE);
+            }
+        }
+        model.addAttribute("items", justificatifs);
+        model.addAttribute("justificatifsActifs", justificatifsActifs);
         return "etudiant/justificatifs";
     }
 

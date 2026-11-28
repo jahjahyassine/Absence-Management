@@ -14,6 +14,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -23,6 +24,7 @@ import java.util.Map;
 public class StatistiqueManager implements StatistiqueService {
 
     private static final int SEUIL_TAUX_ELEVE = 5;
+    private static final DateTimeFormatter FORMATTEUR_PERIODE = DateTimeFormatter.ofPattern("yyyy-MM");
 
     @Autowired
     private AbsenceRepository absenceRepository;
@@ -65,21 +67,7 @@ public class StatistiqueManager implements StatistiqueService {
         List<Seance> seances = seanceRepository
                 .findByAffectationEnseignantUtilisateurEmailOrderByDateSeanceDescHeureDebutDesc(email);
         StatistiqueEnseignantDto dto = new StatistiqueEnseignantDto();
-        Map<String, Long> absencesParClasse = new LinkedHashMap<>();
-        Map<String, Long> parEtudiant = new LinkedHashMap<>();
-        long total = 0;
-        for (Seance seance : seances) {
-            String classe = seance.getAffectation().getClasse().getNom();
-            List<Absence> absences = absenceRepository.findBySeanceId(seance.getId());
-            total += absences.size();
-            absencesParClasse.merge(classe, (long) absences.size(), Long::sum);
-            for (Absence absence : absences) {
-                parEtudiant.merge(nomEtudiant(absence), 1L, Long::sum);
-            }
-        }
-        dto.setTotal(total);
-        dto.setAbsencesParClasse(absencesParClasse);
-        dto.setTopEtudiants(extraireTop(parEtudiant, 5));
+        remplirStatistiques(dto, seances);
         return dto;
     }
 
@@ -87,30 +75,64 @@ public class StatistiqueManager implements StatistiqueService {
     @Transactional
     public StatistiqueGlobaleDto globales() {
         List<Absence> absences = absenceRepository.findAll();
-        StatistiqueGlobaleDto dto = new StatistiqueGlobaleDto();
         Map<String, Long> parClasse = new LinkedHashMap<>();
         Map<String, Long> parMatiere = new LinkedHashMap<>();
         Map<String, Long> parEtudiant = new LinkedHashMap<>();
+        long justifiees = accumuler(absences, parClasse, parMatiere, parEtudiant);
+        StatistiqueGlobaleDto dto = new StatistiqueGlobaleDto();
+        dto.setNbEtudiants(etudiantRepository.count());
+        dto.setNbAbsences(absences.size());
+        dto.setJustifiees(justifiees);
+        dto.setNonJustifiees(absences.size() - justifiees);
+        dto.setParClasse(parClasse);
+        dto.setParMatiere(parMatiere);
+        dto.setEtudiantsTauxEleve(filtrerTauxEleve(parEtudiant));
+        return dto;
+    }
+
+    private void remplirStatistiques(StatistiqueEnseignantDto dto, List<Seance> seances) {
+        Map<String, Long> parClasse = new LinkedHashMap<>();
+        Map<String, Long> parMatiere = new LinkedHashMap<>();
+        Map<String, Long> parPeriode = new LinkedHashMap<>();
+        Map<String, Long> parEtudiant = new LinkedHashMap<>();
+        long total = 0;
+        for (Seance seance : seances) {
+            List<Absence> absences = absenceRepository.findBySeanceId(seance.getId());
+            total += absences.size();
+            parClasse.merge(seance.getAffectation().getClasse().getNom(), (long) absences.size(), Long::sum);
+            cumuler(absences, seance, parMatiere, parPeriode, parEtudiant);
+        }
+        dto.setTotal(total);
+        dto.setAbsencesParClasse(parClasse);
+        dto.setAbsencesParMatiere(parMatiere);
+        dto.setAbsencesParPeriode(parPeriode);
+        dto.setTopEtudiants(extraireTop(parEtudiant, 5));
+    }
+
+    private void cumuler(List<Absence> absences, Seance seance, Map<String, Long> parMatiere,
+                         Map<String, Long> parPeriode, Map<String, Long> parEtudiant) {
+        String matiere = seance.getAffectation().getMatiere().getNom();
+        String periode = seance.getDateSeance().format(FORMATTEUR_PERIODE);
+        for (Absence absence : absences) {
+            parMatiere.merge(matiere, 1L, Long::sum);
+            parPeriode.merge(periode, 1L, Long::sum);
+            parEtudiant.merge(nomEtudiant(absence), 1L, Long::sum);
+        }
+    }
+
+    private long accumuler(List<Absence> absences, Map<String, Long> parClasse,
+                           Map<String, Long> parMatiere, Map<String, Long> parEtudiant) {
         long justifiees = 0;
-        long nonJustifiees = 0;
         for (Absence absence : absences) {
             parClasse.merge(absence.getSeance().getAffectation().getClasse().getNom(), 1L, Long::sum);
             parMatiere.merge(absence.getSeance().getAffectation().getMatiere().getNom(), 1L, Long::sum);
             if (absenceManager.estJustifiee(absence)) {
                 justifiees++;
             } else {
-                nonJustifiees++;
                 parEtudiant.merge(nomEtudiant(absence), 1L, Long::sum);
             }
         }
-        dto.setNbEtudiants(etudiantRepository.count());
-        dto.setNbAbsences(absences.size());
-        dto.setJustifiees(justifiees);
-        dto.setNonJustifiees(nonJustifiees);
-        dto.setParClasse(parClasse);
-        dto.setParMatiere(parMatiere);
-        dto.setEtudiantsTauxEleve(filtrerTauxEleve(parEtudiant));
-        return dto;
+        return justifiees;
     }
 
     private String nomEtudiant(Absence absence) {

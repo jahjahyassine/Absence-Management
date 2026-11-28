@@ -82,6 +82,10 @@ public class JustificatifManager implements JustificatifService {
     @Override
     @Transactional
     public void traiter(Long id, boolean accepte, String commentaire, String adminEmail) {
+        // RG09 : le commentaire est limité à 255 caractères
+        if (commentaire != null && commentaire.length() > 255) {
+            throw new BusinessRuleException("Le commentaire ne doit pas dépasser 255 caractères.");
+        }
         Utilisateur administrateur = utilisateurRepository.findByEmail(adminEmail);
         // RG09 : seul un administrateur traite les justificatifs
         if (administrateur == null || administrateur.getRole() != Role.ADMIN) {

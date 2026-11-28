@@ -21,7 +21,7 @@ import com.ensam.gestionabsence.dao.repositories.UtilisateurRepository;
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Profile;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
@@ -48,8 +48,8 @@ public class DataSeeder {
     private SeanceRepository seanceRepository;
     @Autowired
     private AbsenceRepository absenceRepository;
-
-    private final BCryptPasswordEncoder encodeur = new BCryptPasswordEncoder();
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     @PostConstruct
     public void initialiser() {
@@ -71,7 +71,7 @@ public class DataSeeder {
         utilisateur.setNom(nom);
         utilisateur.setPrenom(prenom);
         utilisateur.setEmail(email);
-        utilisateur.setMotDePasse(encodeur.encode(motDePasse));
+        utilisateur.setMotDePasse(passwordEncoder.encode(motDePasse));
         utilisateur.setRole(role);
         utilisateur.setActif(true);
         return utilisateurRepository.save(utilisateur);

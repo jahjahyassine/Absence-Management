@@ -1,6 +1,7 @@
 package com.ensam.gestionabsence;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
@@ -16,6 +17,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.ensam.gestionabsence.dao.enums.Role;
@@ -169,9 +171,20 @@ class PagesSmokeTest {
     }
 
     private void pageOk(String url, String vue) throws Exception {
-        mockMvc.perform(get(url))
+        verifierPage(url, vue, false);
+    }
+
+    private void listeOk(String url, String vue) throws Exception {
+        verifierPage(url, vue, true);
+    }
+
+    private void verifierPage(String url, String vue, boolean avecItems) throws Exception {
+        ResultActions result = mockMvc.perform(get(url))
                 .andExpect(status().isOk())
                 .andExpect(view().name(vue));
+        if (avecItems) {
+            result.andExpect(model().attributeExists("items"));
+        }
     }
 
     @Test
@@ -189,13 +202,13 @@ class PagesSmokeTest {
     @Test
     @WithMockUser(username = "admin@ensam.ma", roles = "ADMIN")
     void pageAdminAbsences() throws Exception {
-        pageOk("/admin/absences", "admin/absences");
+        listeOk("/admin/absences", "admin/absences");
     }
 
     @Test
     @WithMockUser(username = "admin@ensam.ma", roles = "ADMIN")
     void pageAdminEtudiants() throws Exception {
-        pageOk("/admin/etudiants", "admin/etudiants");
+        listeOk("/admin/etudiants", "admin/etudiants");
     }
 
     @Test
@@ -219,7 +232,7 @@ class PagesSmokeTest {
     @Test
     @WithMockUser(username = "admin@ensam.ma", roles = "ADMIN")
     void pageAdminEnseignants() throws Exception {
-        pageOk("/admin/enseignants", "admin/enseignants");
+        listeOk("/admin/enseignants", "admin/enseignants");
     }
 
     @Test
@@ -237,7 +250,7 @@ class PagesSmokeTest {
     @Test
     @WithMockUser(username = "admin@ensam.ma", roles = "ADMIN")
     void pageAdminClasses() throws Exception {
-        pageOk("/admin/classes", "admin/classes");
+        listeOk("/admin/classes", "admin/classes");
     }
 
     @Test
@@ -255,7 +268,7 @@ class PagesSmokeTest {
     @Test
     @WithMockUser(username = "admin@ensam.ma", roles = "ADMIN")
     void pageAdminMatieres() throws Exception {
-        pageOk("/admin/matieres", "admin/matieres");
+        listeOk("/admin/matieres", "admin/matieres");
     }
 
     @Test
@@ -273,13 +286,13 @@ class PagesSmokeTest {
     @Test
     @WithMockUser(username = "admin@ensam.ma", roles = "ADMIN")
     void pageAdminAffectations() throws Exception {
-        pageOk("/admin/affectations", "admin/affectations");
+        listeOk("/admin/affectations", "admin/affectations");
     }
 
     @Test
     @WithMockUser(username = "admin@ensam.ma", roles = "ADMIN")
     void pageAdminJustificatifs() throws Exception {
-        pageOk("/admin/justificatifs", "admin/justificatifs");
+        listeOk("/admin/justificatifs", "admin/justificatifs");
     }
 
     @Test
@@ -291,7 +304,7 @@ class PagesSmokeTest {
     @Test
     @WithMockUser(username = "prof@ensam.ma", roles = "ENSEIGNANT")
     void pageEnseignantSeances() throws Exception {
-        pageOk("/enseignant/seances", "enseignant/seances");
+        listeOk("/enseignant/seances", "enseignant/seances");
     }
 
     @Test
@@ -315,7 +328,7 @@ class PagesSmokeTest {
     @Test
     @WithMockUser(username = "prof@ensam.ma", roles = "ENSEIGNANT")
     void pageEnseignantAbsences() throws Exception {
-        pageOk("/enseignant/absences", "enseignant/absences");
+        listeOk("/enseignant/absences", "enseignant/absences");
     }
 
     @Test
@@ -333,13 +346,13 @@ class PagesSmokeTest {
     @Test
     @WithMockUser(username = "etudiant@ensam.ma", roles = "ETUDIANT")
     void pageEtudiantMesAbsences() throws Exception {
-        pageOk("/etudiant/mes-absences", "etudiant/mes-absences");
+        listeOk("/etudiant/mes-absences", "etudiant/mes-absences");
     }
 
     @Test
     @WithMockUser(username = "etudiant@ensam.ma", roles = "ETUDIANT")
     void pageEtudiantJustificatifs() throws Exception {
-        pageOk("/etudiant/justificatifs", "etudiant/justificatifs");
+        listeOk("/etudiant/justificatifs", "etudiant/justificatifs");
     }
 
     @Test

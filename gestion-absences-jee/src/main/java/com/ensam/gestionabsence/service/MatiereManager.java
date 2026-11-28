@@ -40,7 +40,19 @@ public class MatiereManager implements MatiereService {
     @Override
     @Transactional
     public void enregistrer(Matiere m) {
+        if (codeDejaUtilise(m)) {
+            throw new BusinessRuleException("Ce code est déjà utilisé.");
+        }
         matiereRepository.save(m);
+    }
+
+    private boolean codeDejaUtilise(Matiere m) {
+        if (m.getId() == null) {
+            return matiereRepository.existsByCode(m.getCode());
+        }
+        Matiere existante = trouver(m.getId());
+        return !existante.getCode().equals(m.getCode())
+                && matiereRepository.existsByCode(m.getCode());
     }
 
     @Override

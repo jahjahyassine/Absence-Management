@@ -56,12 +56,12 @@
                             <td>
                                 <input class="form-check-input" type="checkbox" name="etudiantIds"
                                        th:id="'etudiant-' + ${e.id}" th:value="${e.id}"
-                                       th:checked="${dejaAbsents != null and dejaAbsents.contains(e.id)}"
-                                       th:disabled="${dejaAbsents != null and dejaAbsents.contains(e.id)}"/>
+                                       th:checked="${dejaAbsents[e.id]}"
+                                       th:disabled="${dejaAbsents[e.id]}"/>
                             </td>
                             <td>
                                 <span class="badge bg-secondary"
-                                      th:if="${dejaAbsents != null and dejaAbsents.contains(e.id)}">Déjà absent</span>
+                                      th:if="${dejaAbsents[e.id]}">Déjà absent</span>
                             </td>
                         </tr>
                         </tbody>

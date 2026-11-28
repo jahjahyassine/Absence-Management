@@ -17,6 +17,4 @@ public interface ClasseRepository extends JpaRepository<Classe, Long> {
             "or lower(c.filiere) like lower(concat('%', :keyword, '%')) " +
             "or lower(c.anneeUniversitaire) like lower(concat('%', :keyword, '%'))")
     Page<Classe> rechercher(@Param("keyword") String keyword, Pageable pageable);
-
-    boolean existsByNomAndAnneeUniversitaire(String nom, String anneeUniversitaire);
 }

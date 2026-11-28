@@ -28,6 +28,7 @@ import com.ensam.gestionabsence.service.SeanceService;
 import com.ensam.gestionabsence.dto.SeanceForm;
 
 @SpringBootTest
+@Transactional
 public class SecuriteMetierTest {
 
     @Autowired

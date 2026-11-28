@@ -15,11 +15,6 @@
     <div th:if="${erreur}" class="alert alert-danger" role="alert" th:text="${erreur}"></div>
 
     <form class="toolbar row g-2 align-items-end" method="get" th:action="@{/enseignant/absences}">
-        <div class="col-md-3">
-            <label for="search" class="form-label">Mot-clé</label>
-            <input type="text" class="form-control" id="search" name="search" th:value="${keyword}"
-                   placeholder="Étudiant ou motif"/>
-        </div>
         <div class="col-md-2">
             <label for="classeId" class="form-label">Classe</label>
             <select class="form-select" id="classeId" name="classeId">
@@ -104,7 +99,7 @@
     <ul class="nav nav-pills mt-3">
         <li class="nav-item me-2" th:each="p : ${pages}">
             <a th:class="${p == page} ? 'btn btn-primary' : 'btn btn-outline-primary'"
-               th:href="@{/enseignant/absences(page=${p}, search=${keyword}, classeId=${classeId}, matiereId=${matiereId}, du=${du}, au=${au})}"
+               th:href="@{/enseignant/absences(page=${p}, classeId=${classeId}, matiereId=${matiereId}, du=${du}, au=${au})}"
                th:text="${p + 1}"></a>
         </li>
     </ul>

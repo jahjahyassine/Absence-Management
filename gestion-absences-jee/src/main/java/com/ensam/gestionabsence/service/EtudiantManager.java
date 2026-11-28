@@ -14,7 +14,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -26,8 +26,8 @@ public class EtudiantManager implements EtudiantService {
     private UtilisateurRepository utilisateurRepository;
     @Autowired
     private ClasseRepository classeRepository;
-
-    private final BCryptPasswordEncoder encodeur = new BCryptPasswordEncoder();
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     @Override
     public Page<Etudiant> rechercher(String keyword, Long classeId, int page, int taille) {
@@ -76,7 +76,7 @@ public class EtudiantManager implements EtudiantService {
         utilisateur.setNom(f.getNom());
         utilisateur.setPrenom(f.getPrenom());
         utilisateur.setEmail(f.getEmail());
-        // le mot de passe n'est pas modifié
+        // RG01 : le mot de passe reste inchangé
         utilisateurRepository.save(utilisateur);
         etudiant.setNumeroInscription(f.getNumeroInscription());
         etudiant.setDateInscription(f.getDateInscription());
@@ -98,8 +98,8 @@ public class EtudiantManager implements EtudiantService {
         utilisateur.setNom(f.getNom());
         utilisateur.setPrenom(f.getPrenom());
         utilisateur.setEmail(f.getEmail());
-        // mot de passe initial = numéro d'inscription
-        utilisateur.setMotDePasse(encodeur.encode(f.getNumeroInscription()));
+        // RG01 : mot de passe initial = numéro d'inscription
+        utilisateur.setMotDePasse(passwordEncoder.encode(f.getNumeroInscription()));
         utilisateur.setRole(Role.ETUDIANT);
         utilisateur.setActif(true);
         return utilisateur;

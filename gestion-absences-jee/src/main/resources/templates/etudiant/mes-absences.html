@@ -51,11 +51,6 @@
 
     <form class="toolbar row g-2 align-items-end" method="get" th:action="@{/etudiant/mes-absences}">
         <div class="col-md-3">
-            <label for="search" class="form-label">Mot-clé</label>
-            <input type="text" class="form-control" id="search" name="search" th:value="${keyword}"
-                   placeholder="Matière ou motif"/>
-        </div>
-        <div class="col-md-3">
             <label for="matiereId" class="form-label">Matière</label>
             <select class="form-select" id="matiereId" name="matiereId">
                 <option value="">Toutes les matières</option>
@@ -87,6 +82,7 @@
                 <th>Matière</th>
                 <th>Durée</th>
                 <th>Motif</th>
+                <th>Justification</th>
                 <th>Actions</th>
             </tr>
             </thead>
@@ -97,7 +93,12 @@
                 <td th:text="${a.duree + ' min'}"></td>
                 <td th:text="${a.motif}"></td>
                 <td>
+                    <span class="badge bg-success" th:if="${justifiees[a.id]}">Justifiée</span>
+                    <span class="badge bg-secondary" th:if="${!justifiees[a.id]}">Non justifiée</span>
+                </td>
+                <td>
                     <a class="btn btn-sm btn-outline-primary"
+                       th:if="${!justificatifsActifs[a.id]}"
                        th:href="@{/etudiant/justificatifs/nouveau(absenceId=${a.id})}"
                        title="Déposer un justificatif" aria-label="Déposer un justificatif">Justificatif</a>
                 </td>
@@ -109,7 +110,7 @@
     <ul class="nav nav-pills mt-3">
         <li class="nav-item me-2" th:each="p : ${pages}">
             <a th:class="${p == page} ? 'btn btn-primary' : 'btn btn-outline-primary'"
-               th:href="@{/etudiant/mes-absences(page=${p}, search=${keyword}, matiereId=${matiereId}, du=${du}, au=${au})}"
+               th:href="@{/etudiant/mes-absences(page=${p}, matiereId=${matiereId}, du=${du}, au=${au})}"
                th:text="${p + 1}"></a>
         </li>
     </ul>

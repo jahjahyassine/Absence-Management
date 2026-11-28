@@ -23,7 +23,7 @@ vérifiée par les gates, puis commitée séparément.
 ## Phase 4 — Intégration
 - [x] P4-T2 (test-dev) — `PagesSmokeTest` + redirections + 403
 - [ ] P4-R1 (reviewer) — audit complet RG/BF, anti-slop, sécurité, contrat
-- [ ] P4-F1 (owners) — corrections de la liste du reviewer
+- [x] P4-F1 (owners) — corrections de la liste du reviewer
 - [ ] P4-R2 (reviewer) — ré-audit → **GATE 3** (`phase-4-ok`)
 
 ## Phase 5 — Livraison

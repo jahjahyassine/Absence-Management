@@ -23,7 +23,9 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.security.Principal;
 import java.time.LocalDate;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 @Controller
 @RequestMapping("/enseignant/absences")
@@ -42,7 +44,11 @@ public class AbsenceController {
     public String saisie(@PathVariable Long seanceId, Model model, Principal principal) {
         model.addAttribute("seance", seanceManager.trouverPourEnseignant(seanceId, principal.getName()));
         model.addAttribute("etudiants", absenceManager.etudiantsDeLaSeance(seanceId, principal.getName()));
-        model.addAttribute("dejaAbsents", absenceManager.idsDejaAbsents(seanceId));
+        Map<Long, Boolean> dejaAbsents = new LinkedHashMap<Long, Boolean>();
+        for (Long etudiantId : absenceManager.idsDejaAbsents(seanceId)) {
+            dejaAbsents.put(etudiantId, Boolean.TRUE);
+        }
+        model.addAttribute("dejaAbsents", dejaAbsents);
         return "enseignant/absence-saisie";
     }
 
@@ -59,7 +65,6 @@ public class AbsenceController {
     public String lister(Model model,
                          @RequestParam(name = "page", defaultValue = "0") int page,
                          @RequestParam(name = "taille", defaultValue = "6") int taille,
-                         @RequestParam(name = "search", defaultValue = "") String keyword,
                          @RequestParam(name = "classeId", required = false) Long classeId,
                          @RequestParam(name = "matiereId", required = false) Long matiereId,
                          @RequestParam(name = "du", required = false)
@@ -72,7 +77,6 @@ public class AbsenceController {
         model.addAttribute("items", resultat.getContent());
         model.addAttribute("pages", construirePages(resultat));
         model.addAttribute("page", page);
-        model.addAttribute("keyword", keyword);
         model.addAttribute("classeId", classeId);
         model.addAttribute("matiereId", matiereId);
         model.addAttribute("du", du);

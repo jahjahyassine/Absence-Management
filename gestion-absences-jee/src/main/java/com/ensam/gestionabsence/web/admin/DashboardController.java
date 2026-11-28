@@ -39,7 +39,6 @@ public class DashboardController {
     public String absences(Model model,
                            @RequestParam(name = "page", defaultValue = "0") int page,
                            @RequestParam(name = "taille", defaultValue = "6") int taille,
-                           @RequestParam(name = "search", defaultValue = "") String keyword,
                            @RequestParam(name = "classeId", required = false) Long classeId,
                            @RequestParam(name = "matiereId", required = false) Long matiereId,
                            @RequestParam(name = "du", required = false)
@@ -50,7 +49,6 @@ public class DashboardController {
         model.addAttribute("items", resultat.getContent());
         model.addAttribute("pages", construirePages(resultat));
         model.addAttribute("page", page);
-        model.addAttribute("keyword", keyword);
         model.addAttribute("classeId", classeId);
         model.addAttribute("matiereId", matiereId);
         model.addAttribute("du", du);

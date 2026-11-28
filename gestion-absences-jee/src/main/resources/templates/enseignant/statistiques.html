@@ -70,6 +70,51 @@
         </div>
     </div>
 
+    <div class="row g-4 mt-1">
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-header">Absences par matière</div>
+                <div class="card-body p-0">
+                    <table class="table table-striped mb-0">
+                        <thead>
+                        <tr>
+                            <th>Matière</th>
+                            <th class="text-end">Absences</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="e : ${stats.absencesParMatiere}">
+                            <td th:text="${e.key}"></td>
+                            <td class="text-end" th:text="${e.value}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-header">Absences par période</div>
+                <div class="card-body p-0">
+                    <table class="table table-striped mb-0">
+                        <thead>
+                        <tr>
+                            <th>Période</th>
+                            <th class="text-end">Absences</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="e : ${stats.absencesParPeriode}">
+                            <td th:text="${e.key}"></td>
+                            <td class="text-end" th:text="${e.value}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="mt-4">
         <a class="btn btn-outline-primary" th:href="@{/enseignant/absences}">Consulter mes absences</a>
     </div>
