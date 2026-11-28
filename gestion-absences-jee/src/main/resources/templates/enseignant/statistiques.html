@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/template}"
+      lang="fr">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Statistiques — Gestion des Absences</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}"/>
+</head>
+<body>
+<section layout:fragment="content">
+    <h1 class="page-title">Statistiques</h1>
+    <div th:if="${message}" class="alert alert-success" role="alert" th:text="${message}"></div>
+    <div th:if="${erreur}" class="alert alert-danger" role="alert" th:text="${erreur}"></div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-lg-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Total des absences enregistrées</div>
+                    <div class="h4 mb-0" th:text="${stats.total}"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-header">Absences par classe</div>
+                <div class="card-body p-0">
+                    <table class="table table-striped mb-0">
+                        <thead>
+                        <tr>
+                            <th>Classe</th>
+                            <th class="text-end">Absences</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="e : ${stats.absencesParClasse}">
+                            <td th:text="${e.key}"></td>
+                            <td class="text-end" th:text="${e.value}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-header">Étudiants les plus absents</div>
+                <div class="card-body p-0">
+                    <table class="table table-striped mb-0">
+                        <thead>
+                        <tr>
+                            <th>Étudiant</th>
+                            <th class="text-end">Absences</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="e : ${stats.topEtudiants}">
+                            <td th:text="${e.key}"></td>
+                            <td class="text-end" th:text="${e.value}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a class="btn btn-outline-primary" th:href="@{/enseignant/absences}">Consulter mes absences</a>
+    </div>
+</section>
+</body>
+</html>

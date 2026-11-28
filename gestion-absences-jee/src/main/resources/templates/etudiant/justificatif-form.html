@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/template}"
+      lang="fr">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Déposer un justificatif — Gestion des Absences</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}"/>
+</head>
+<body>
+<section layout:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="page-title mb-0">Déposer un justificatif</h1>
+        <a class="btn btn-outline-secondary" th:href="@{/etudiant/justificatifs}">Retour à la liste</a>
+    </div>
+    <div th:if="${message}" class="alert alert-success" role="alert" th:text="${message}"></div>
+    <div th:if="${erreur}" class="alert alert-danger" role="alert" th:text="${erreur}"></div>
+
+    <div class="card mb-4" th:if="${absence != null}">
+        <div class="card-header">Absence concernée</div>
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-3">Date de séance</dt>
+                <dd class="col-sm-9" th:text="${absence.seance.dateSeance}"></dd>
+                <dt class="col-sm-3">Matière</dt>
+                <dd class="col-sm-9" th:text="${absence.seance.affectation.matiere.nom}"></dd>
+                <dt class="col-sm-3">Durée</dt>
+                <dd class="col-sm-9" th:text="${absence.duree + ' min'}"></dd>
+            </dl>
+        </div>
+    </div>
+
+    <form method="post" enctype="multipart/form-data"
+          th:action="@{/etudiant/justificatifs/nouveau}" th:object="${form}">
+        <input type="hidden" th:field="*{absenceId}"/>
+        <div class="row g-3">
+            <div class="col-12">
+                <label for="motif" class="form-label">Motif du justificatif</label>
+                <textarea class="form-control" id="motif" rows="3" maxlength="255"
+                          th:field="*{motif}" required="required"></textarea>
+                <span class="text-danger d-block small" th:errors="*{motif}"></span>
+            </div>
+            <div class="col-12">
+                <label for="fichier" class="form-label">Fichier justificatif</label>
+                <input type="file" class="form-control" id="fichier" th:field="*{fichier}"
+                       accept=".pdf,.png,.jpg,.jpeg" required="required"/>
+                <div class="form-text">Formats acceptés : PDF, PNG ou JPG — 5 Mo maximum.</div>
+                <span class="text-danger d-block small" th:errors="*{fichier}"></span>
+            </div>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Soumettre le justificatif</button>
+            <a class="btn btn-outline-secondary" th:href="@{/etudiant/justificatifs}">Annuler</a>
+        </div>
+    </form>
+</section>
+</body>
+</html>
