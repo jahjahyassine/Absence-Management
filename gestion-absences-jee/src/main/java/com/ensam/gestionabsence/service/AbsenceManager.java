@@ -92,6 +92,20 @@ public class AbsenceManager implements AbsenceService {
     }
 
     @Override
+    @Transactional
+    public Absence trouver(Long id, String email) {
+        Absence absence = absenceRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Absence introuvable : " + id));
+        // RG10 / RG11 : seuls l'étudiant concerné et l'enseignant qui a saisi l'absence y ont accès
+        boolean etudiant = absence.getEtudiant().getUtilisateur().getEmail().equals(email);
+        boolean enseignant = absence.getEnseignant().getUtilisateur().getEmail().equals(email);
+        if (!etudiant && !enseignant) {
+            throw new AccesRefuseException("Cette absence ne vous appartient pas.");
+        }
+        return absence;
+    }
+
+    @Override
     public Page<Absence> listerPourEnseignant(String email, Long classeId, Long matiereId,
                                               LocalDate du, LocalDate au, int page, int taille) {
         return absenceRepository.rechercherPourEnseignant(email, classeId, matiereId, du, au,

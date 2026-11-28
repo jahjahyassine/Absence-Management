@@ -19,6 +19,8 @@ public interface AbsenceService {
 
     void supprimer(Long absenceId, String email);
 
+    Absence trouver(Long id, String email);
+
     Page<Absence> listerPourEnseignant(String email, Long classeId, Long matiereId,
                                        LocalDate du, LocalDate au, int page, int taille);
 
