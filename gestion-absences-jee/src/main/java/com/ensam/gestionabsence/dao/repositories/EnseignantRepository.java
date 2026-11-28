@@ -20,4 +20,6 @@ public interface EnseignantRepository extends JpaRepository<Enseignant, Long> {
     boolean existsByUtilisateurEmail(String email);
 
     boolean existsByMatricule(String matricule);
+
+    Enseignant findByUtilisateurEmail(String email);
 }
