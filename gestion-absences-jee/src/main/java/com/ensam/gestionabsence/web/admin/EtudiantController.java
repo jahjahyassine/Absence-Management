@@ -2,8 +2,10 @@ package com.ensam.gestionabsence.web.admin;
 
 import com.ensam.gestionabsence.dao.entities.Etudiant;
 import com.ensam.gestionabsence.dto.EtudiantForm;
+import com.ensam.gestionabsence.service.AbsenceService;
 import com.ensam.gestionabsence.service.ClasseService;
 import com.ensam.gestionabsence.service.EtudiantService;
+import com.ensam.gestionabsence.service.StatistiqueService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -26,6 +28,10 @@ public class EtudiantController {
     private EtudiantService etudiantManager;
     @Autowired
     private ClasseService classeManager;
+    @Autowired
+    private AbsenceService absenceManager;
+    @Autowired
+    private StatistiqueService statistiqueManager;
 
     @GetMapping
     public String lister(Model model,
@@ -61,6 +67,17 @@ public class EtudiantController {
         etudiantManager.creer(form);
         redirect.addFlashAttribute("message", "Étudiant créé avec succès.");
         return "redirect:/admin/etudiants";
+    }
+
+    @GetMapping("/{id}")
+    public String detail(@PathVariable Long id, Model model) {
+        Etudiant etudiant = etudiantManager.trouver(id);
+        String email = etudiant.getUtilisateur().getEmail();
+        model.addAttribute("item", etudiant);
+        model.addAttribute("absences",
+                absenceManager.listerPourEtudiant(email, null, null, null, 0, 100).getContent());
+        model.addAttribute("stats", statistiqueManager.pourEtudiant(email));
+        return "admin/etudiant-detail";
     }
 
     @GetMapping("/{id}/modifier")
