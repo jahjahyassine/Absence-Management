@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="fr">
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark app-navbar" th:fragment="navbar">
+    <div class="container-fluid">
+        <a class="navbar-brand" th:href="@{/}">Gestion des Absences</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                aria-controls="menuPrincipal" aria-expanded="false" aria-label="Afficher le menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                    <a class="nav-link" th:href="@{/admin/dashboard}">Tableau de bord</a>
+                </li>
+                <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                    <a class="nav-link" th:href="@{/admin/etudiants}">Étudiants</a>
+                </li>
+                <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                    <a class="nav-link" th:href="@{/admin/enseignants}">Enseignants</a>
+                </li>
+                <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                    <a class="nav-link" th:href="@{/admin/classes}">Classes</a>
+                </li>
+                <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                    <a class="nav-link" th:href="@{/admin/matieres}">Matières</a>
+                </li>
+                <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                    <a class="nav-link" th:href="@{/admin/affectations}">Affectations</a>
+                </li>
+                <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                    <a class="nav-link" th:href="@{/admin/justificatifs}">Justificatifs</a>
+                </li>
+                <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                    <a class="nav-link" th:href="@{/admin/absences}">Absences</a>
+                </li>
+                <li class="nav-item" sec:authorize="hasRole('ENSEIGNANT')">
+                    <a class="nav-link" th:href="@{/enseignant/seances}">Séances</a>
+                </li>
+                <li class="nav-item" sec:authorize="hasRole('ENSEIGNANT')">
+                    <a class="nav-link" th:href="@{/enseignant/absences}">Absences</a>
+                </li>
+                <li class="nav-item" sec:authorize="hasRole('ENSEIGNANT')">
+                    <a class="nav-link" th:href="@{/enseignant/statistiques}">Statistiques</a>
+                </li>
+                <li class="nav-item" sec:authorize="hasRole('ETUDIANT')">
+                    <a class="nav-link" th:href="@{/etudiant/mes-absences}">Mes absences</a>
+                </li>
+                <li class="nav-item" sec:authorize="hasRole('ETUDIANT')">
+                    <a class="nav-link" th:href="@{/etudiant/justificatifs}">Mes justificatifs</a>
+                </li>
+            </ul>
+            <ul class="navbar-nav">
+                <li class="nav-item" sec:authorize="isAnonymous()">
+                    <a class="nav-link" th:href="@{/login}">Connexion</a>
+                </li>
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <form class="d-flex align-items-center" method="post" th:action="@{/logout}">
+                        <button class="btn btn-primary btn-sm ms-lg-2 my-1" type="submit">Déconnexion</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/template}"
+      lang="fr">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Connexion</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4">
+            <h1 class="h4 text-center mb-4">Connexion</h1>
+            <div th:if="${param.error}" class="alert alert-danger" role="alert">
+                Adresse e-mail ou mot de passe incorrect.
+            </div>
+            <div th:if="${param.logout}" class="alert alert-success" role="alert">
+                Vous avez été déconnecté avec succès.
+            </div>
+            <form method="post" th:action="@{/login}">
+                <div class="mb-3">
+                    <label for="email" class="form-label">Adresse e-mail</label>
+                    <input type="email" class="form-control" id="email" name="email" required="required"
+                           autocomplete="username" autofocus="autofocus"/>
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Mot de passe</label>
+                    <input type="password" class="form-control" id="password" name="password" required="required"
+                           autocomplete="current-password"/>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Se connecter</button>
+            </form>
+        </div>
+    </div>
+</section>
+</body>
+</html>

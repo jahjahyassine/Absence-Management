@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/template}"
+      lang="fr">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Accès refusé</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <div class="text-center py-5">
+        <p class="display-5 fw-bold text-danger mb-2">403</p>
+        <h1 class="h4 mb-3">Accès refusé</h1>
+        <p class="lead mb-4"
+           th:text="${message} ?: 'Accès refusé : vous ne disposez pas des droits nécessaires pour cette page.'">Accès
+            refusé : vous ne disposez pas des droits nécessaires pour cette page.</p>
+        <a class="btn btn-primary" th:href="@{/}">Retour à l’accueil</a>
+    </div>
+</section>
+</body>
+</html>
