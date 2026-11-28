@@ -18,4 +18,6 @@ public interface EnseignantRepository extends JpaRepository<Enseignant, Long> {
     Page<Enseignant> rechercher(@Param("keyword") String keyword, Pageable pageable);
 
     boolean existsByUtilisateurEmail(String email);
+
+    boolean existsByMatricule(String matricule);
 }

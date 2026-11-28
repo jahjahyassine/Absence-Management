@@ -24,6 +24,8 @@ public interface EtudiantRepository extends JpaRepository<Etudiant, Long> {
 
     List<Etudiant> findByClasseId(Long classeId);
 
+    boolean existsByNumeroInscription(String numeroInscription);
+
     boolean existsByClasseId(Long classeId);
 
     boolean existsById(Long id);
