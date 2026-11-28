@@ -15,7 +15,7 @@ vérifiée par les gates, puis commitée séparément.
 
 ## Phase 2 / 3 — Services, web et UI
 - [x] P2-S1 (service-dev) ∥ P2-U1 (ui-dev) — exceptions, formulaires, 6 services / layout + login + erreurs
-- [ ] P2-S2 (service-dev) ∥ P3-W1 (web-dev) — 4 services + DTO stats / sécurité + contrôleurs admin de base
+- [x] P2-S2 (service-dev) ∥ P3-W1 (web-dev) — 4 services + DTO stats / sécurité + contrôleurs admin de base
 - [ ] P3-W2 (web-dev) ∥ P3-U2 (ui-dev) — contrôleurs restants / templates admin
 - [ ] P3-U3 (ui-dev) ∥ P4-T1 (test-dev) — templates enseignant + étudiant / 8–12 tests métier → **GATE 2** (`phase-3-ok`)
 
